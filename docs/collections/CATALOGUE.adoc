@@ -276,6 +276,15 @@ status and research references explicit before presenting them as usable tools.
 
 == Verification tools and language resources
 
+https://github.com/stuff-of-awe/awesome-program-verification[Awesome Program Verification]
+is a cross-language starter guide to choosing a verifier and trying a contract.
+The first edition covers seven independently developed tools across Rust,
+Ada/SPARK, C and Java. Reviewed 30 November 2026.
+
+For execution through BoJ, see the link:BOJ-CARTRIDGES.adoc[cartridge directory].
+It records the source registry revision and distinguishes discovery from an
+observed tool result.
+
 The ECHIDNA variant list is a declaration inventory. Its
 https://github.com/hyperpolymath/echidna/blob/main/.machine_readable/verification-integrations.a2ml[verification integration ledger]
 separates backend declarations from corpus-only, internal-proof, and
