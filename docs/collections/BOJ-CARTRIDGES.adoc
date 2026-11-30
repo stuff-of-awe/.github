@@ -1,19 +1,19 @@
 = BoJ cartridge directory
-:registry: https://github.com/hyperpolymath/boj-server-cartridges/tree/a9090d513fcb79894f9cc4e001c48fe150c0280e
+:registry: https://github.com/hyperpolymath/boj-server-cartridges/tree/a47c397bc48f92ece4cb1b6b391f1c9f9596c063
 
-Browse all 141 installable cartridge manifests at registry revision a9090d513fcb79894f9cc4e001c48fe150c0280e. Each name links to the implementation tree and its cartridge.json. The registry also has a template for authors.
+Browse all 141 installable cartridge manifests at registry revision a47c397bc48f92ece4cb1b6b391f1c9f9596c063. Each name links to the implementation tree and its cartridge.json. The registry also has a template for authors.
 
 == Find a maths tool
 
 * link:{registry}/cartridges/domains/education/kategoria-mcp[Kategoria] exposes a keyword-based type-theory teaching classifier. A https://github.com/hyperpolymath/boj-server/actions/runs/46399889812/job/141783390614[hosted run] built the pinned registry library and called it through BoJ's stdio MCP bridge and loopback REST host. `kategoria_classify` returned C2 (expert) for `dependent types` and A2 (beginner) for `integer`. This is a teaching classification.
-* link:{registry}/cartridges/domains/formal-verification/proof-mcp[proof-mcp] describes a proof-session lifecycle. The native invoke handler in this snapshot returns stub responses for verification. A successful process exit cannot establish that Lean, Rocq, Agda or an SMT solver checked an obligation.
+* link:{registry}/cartridges/domains/formal-verification/proof-mcp[proof-mcp] checks a DIMACS formula and an LPR witness with https://github.com/tanyongkiam/cake_lpr/tree/033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2[CakeML cake_lpr]. The https://github.com/hyperpolymath/boj-server-cartridges/actions/runs/46415079452/job/141835594004[public API replay] returned +verified+ for the upstream witness and +rejected+ after its final inference was removed. BoJ REST, MCP and the Zig REST adapter agreed. A missing checker returned a null verdict. The operator installs the checker separately.
 * For independent tools you can install directly, start with https://github.com/stuff-of-awe/awesome-program-verification[Awesome Program Verification].
 
 == Coverage
 
 Review date 30 November 2026. The directory was reconciled against all 141 domain and cross-cutting manifests at the pinned revision. The registry catalogue sets available=true for 10 entries. Availability is declared per cartridge. Actual tool use needs an exercised operation, inputs, a specific host and a checked result.
 
-See https://github.com/hyperpolymath/boj-server-cartridges/blob/a9090d513fcb79894f9cc4e001c48fe150c0280e/site/catalog.json[the full machine-readable catalogue] for protocols, tool counts and source paths. The https://github.com/hyperpolymath/boj-server[BoJ host] provides a stdio bridge and a separate REST backend. Offline discovery and native execution have different prerequisites.
+See https://github.com/hyperpolymath/boj-server-cartridges/blob/a47c397bc48f92ece4cb1b6b391f1c9f9596c063/site/catalog.json[the full machine-readable catalogue] for protocols, tool counts and source paths. The https://github.com/hyperpolymath/boj-server[BoJ host] provides a stdio bridge and a separate REST backend. Offline discovery and native execution have different prerequisites.
 
 === cross-cutting / agentic
 
