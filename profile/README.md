@@ -15,7 +15,7 @@ Some resources come from our own workshop; many come from elsewhere. Inclusion d
 
 To check a contract against code, start with [Awesome Program Verification](https://github.com/stuff-of-awe/awesome-program-verification). It has worked-example routes for Rust, Ada/SPARK, C and Java.
 
-To find a BoJ capability, browse the [cartridge directory](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/BOJ-CARTRIDGES.adoc). It lists the complete reviewed registry snapshot and explains which maths operations have implementation evidence.
+To find a BoJ capability, browse the [cartridge directory](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/BOJ-CARTRIDGES.adoc). It indexes every installable manifest in the reviewed snapshot and explains what the Kategoria and proof-mcp examples can do.
 
 | Proof and formal methods | Programming languages | Other useful things |
 | --- | --- | --- |
