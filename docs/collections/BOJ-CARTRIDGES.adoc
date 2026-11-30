@@ -5,7 +5,7 @@ Browse all 141 installable cartridge manifests at registry revision a9090d513fcb
 
 == Find a maths tool
 
-* link:{registry}/cartridges/domains/education/kategoria-mcp[Kategoria] exposes a keyword-based type-theory teaching classifier. Try the input `dependent types` with `kategoria_classify`. The classifier assigns a learning level. Its output carries no proof of a theorem.
+* link:{registry}/cartridges/domains/education/kategoria-mcp[Kategoria] exposes a keyword-based type-theory teaching classifier. A https://github.com/hyperpolymath/boj-server/actions/runs/46399889812/job/141783390614[hosted run] built the pinned registry library and called it through BoJ's stdio MCP bridge and loopback REST host. `kategoria_classify` returned C2 (expert) for `dependent types` and A2 (beginner) for `integer`. This is a teaching classification.
 * link:{registry}/cartridges/domains/formal-verification/proof-mcp[proof-mcp] describes a proof-session lifecycle. The native invoke handler in this snapshot returns stub responses for verification. A successful process exit cannot establish that Lean, Rocq, Agda or an SMT solver checked an obligation.
 * For independent tools you can install directly, start with https://github.com/stuff-of-awe/awesome-program-verification[Awesome Program Verification].
 
