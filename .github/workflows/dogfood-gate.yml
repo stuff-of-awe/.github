@@ -425,7 +425,7 @@ jobs:
       - name: Verify the published lock and prior spine adoption
         env:
           CANON_LOCK_SHA256: '69f0ef893907612660ac86067ca46764adc82a017cc328bbd5a74756de685066'
-        run: bun scripts/check-released-canon.js github_chora.deed "$CANON_LOCK_SHA256"
+        run: bun scripts/check-released-canon.js
 
   # ---------------------------------------------------------------------------
   # Job 7: Dogfooding summary

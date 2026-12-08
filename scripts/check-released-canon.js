@@ -18,7 +18,7 @@ function requireValue(condition, message) {
 
 function pin(deed) {
   function field(key) {
-    return execFileSync("bash", [join(import.meta.dir, "deed-field.sh"),
+    return execFileSync("/bin/bash", ["--", join(import.meta.dir, "deed-field.sh"),
       "--unique-string", deed, "canon", key], { encoding: "utf8" }).replace(/\n$/, "");
   }
   const version = field("version");
@@ -28,7 +28,7 @@ function pin(deed) {
 }
 
 function git(repo, ...args) {
-  return execFileSync("git", ["-C", repo, ...args], { stdio: ["ignore", "pipe", "pipe"] });
+  return execFileSync("/usr/bin/git", ["-C", repo, ...args], { stdio: ["ignore", "pipe", "pipe"] });
 }
 
 function fetchMain(repo, remote, refs = []) {
@@ -110,7 +110,7 @@ export function verify(deed, lockDigest, canonRemote = standards, spineRemote = 
 
 if (import.meta.main) {
   try {
-    console.log(verify(process.argv[2], process.argv[3]));
+    console.log(verify("github_chora.deed", process.env.CANON_LOCK_SHA256));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
