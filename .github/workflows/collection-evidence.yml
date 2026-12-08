@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
 name: Collection source evidence
 on:
+  merge_group:
+    types: [checks_requested]
   pull_request:
     paths:
       - docs/collections/estate/curation/**
