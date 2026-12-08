@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -16,10 +15,22 @@ function requireValue(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function run(executable, args) {
+  const result = Bun.spawnSync([executable, ...args], {
+    stdin: "ignore",
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+  if (!result.success) {
+    throw new Error(result.stderr.toString().trim() || executable + " failed");
+  }
+  return result.stdout;
+}
+
 function pin(deed) {
   function field(key) {
-    return execFileSync("/bin/bash", ["--", join(import.meta.dir, "deed-field.sh"),
-      "--unique-string", deed, "canon", key], { encoding: "utf8" }).replace(/\n$/, "");
+    return run("/bin/bash", ["--", join(import.meta.dir, "deed-field.sh"),
+      "--unique-string", deed, "canon", key]).toString("utf8").replace(/\n$/, "");
   }
   const version = field("version");
   requireValue(/^\d+\.\d+\.\d+$/.test(version), "invalid deed canon version");
@@ -28,7 +39,7 @@ function pin(deed) {
 }
 
 function git(repo, ...args) {
-  return execFileSync("/usr/bin/git", ["-C", repo, ...args], { stdio: ["ignore", "pipe", "pipe"] });
+  return run("/usr/bin/git", ["-C", repo, ...args]);
 }
 
 function fetchMain(repo, remote, refs = []) {
