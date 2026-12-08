@@ -1,0 +1,3 @@
+collection	entry_evidence	expected_text
+pvs	https://github.com/stuff-of-awe/awesome-pvs/blob/36ce4279209e3098529a05166c8d63b444da60b4/README.md#L8	https://github.com/nasa/pvslib
+proof-checking	https://github.com/stuff-of-awe/awesome-proof-checking/blob/2a939b62422394b198f50c97235a4c021363ecb5/README.md#L48	https://github.com/stuff-of-awe/boj-server-cartridges/actions/runs/46415079452
