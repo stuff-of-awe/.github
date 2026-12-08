@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Decisions on the November collection backlog
+
+On 8 December 2026 we traced the 54 Planned rows from the
+https://github.com/stuff-of-awe/.github/blob/0f0fb577d00ad27400c6b108ed1d0cbd357ea767/docs/collections/CATALOGUE.adoc[baseline ledger]
+to specific reader-facing resources. The stable key is the original,
+case-sensitive ECHIDNA variant. link:planned.tsv[The 54 decisions] give
+the proposed repository name, primary resource, destination, date-of-review
+disposition, pinned entry and GitHub search count. Three entries already
+existed on main: GNATprove, Frama-C WP and Liquid Haskell. The other 51
+have annotated entries in five collection drafts. The evidence links
+pin their reviewed content independently of the later merge method.
+
+The link:previously-listed.tsv[other 46 public-facing variant rows] were
+checked against 24 collection READMEs. Older-version guidance for Lean 3,
+the Isabelle/ZF caveat and the Cubical Agda resource are identified at
+their source lines. PVS had a public repository but only a title and
+scope sentence. Its https://github.com/stuff-of-awe/awesome-pvs/pull/2[starter PR]
+adds the upstream implementation, NASA library and an exercise.
+
+== Upstream survey, licence and stewardship
+
+For each November name we queried GitHub repository search on 8 December
+with the proposed name and `in:name`, recorded the total and inspected
+up to ten returned candidates. This search can match unrelated disciplines.
+For example, CSI retrieved network-sensing and incident-response collections,
+and Mercury retrieved a Go notification server. A zero is a search result
+for that query and date. Broader independent resources considered included
+https://github.com/hohieuai/awesome-formal-verification[Awesome Formal Verification]
+(CC0-1.0) and https://github.com/Sophietje/Verification-Tool-Overview[Verification Tool Overview]
+(consult its licence terms). The existing Ada and SPARK bibliography at
+https://github.com/ohenley/awesome-ada[Awesome Ada] provides another route
+to GNATprove.
+
+https://github.com/weisi/awesome-arend[Awesome Arend] was a direct
+same-scope match. Its last push at review was in January 2020 and GitHub
+reported no detected licence. The Arend entry links the bibliography and
+the current project documentation. Across all 54 decisions we retained
+upstream ownership, wrote original annotations and imported no external
+list text. The annotations in the collection PRs follow their host licences.
+This disposition requires no new standalone repository, copied material
+or assumption of upstream maintenance.
+
+Each entry goes to its current collection's issue tracker and contributor
+process. Existing stewards retain their declared roles. New individual
+curators have yet to accept these additions. The resulting status is
+family starter. All project links refer to the tool or documented component
+named in the row. Frama-C coverage is scoped to WP, TypedWasm is an estate
+adapter, and agsyHOL is represented by a dated competition description.
+No execution claim follows from an entry. The MetTeL2 research page was
+discoverable through its academic project listing; the workstation HTTP
+check timed out. The entry's link health should be checked again.

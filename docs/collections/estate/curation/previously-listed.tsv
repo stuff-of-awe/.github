@@ -1,0 +1,47 @@
+variant	november_state	entry_evidence	review
+Agda	Existing	https://github.com/stuff-of-awe/awesome-agda/blob/b49f45b25b58648d56b25c4a77c0e5aa0bcc7023/README.adoc#L1	Guide names the tool or family; operational assurance ungraded
+Coq	Existing	https://github.com/stuff-of-awe/awesome-coq/blob/8aaeff1a559b4e94749a2a276b37cea54f26fdd5/README.adoc#L1	Guide names the tool or family; operational assurance ungraded
+Lean	Starter	https://github.com/stuff-of-awe/awesome-lean/blob/ce4050e769eb68ab54f7ff456e1a8f2e3b7d625a/README.md#L2	Guide names the tool or family; operational assurance ungraded
+Isabelle	Starter	https://github.com/stuff-of-awe/awesome-isabelle/blob/b95bbcf4e08f73ba54d939f7a2507998c27dfc30/README.md#L2	Guide names the tool or family; operational assurance ungraded
+Metamath	Existing	https://github.com/stuff-of-awe/awesome-metamath/blob/63571a4aeb87449cc74baccfe80fc3c9f5e776f1/README.md#L2	Guide names the tool or family; operational assurance ungraded
+HOLLight	Existing	https://github.com/stuff-of-awe/awesome-hol-light/blob/f18b8f8eaeb4779a1935bb0518058eb589258895/README.md#L2	Guide names the tool or family; operational assurance ungraded
+Mizar	Existing	https://github.com/stuff-of-awe/awesome-mizar/blob/2be10354528c9bc227ab46f4903d4fa24e354db4/README.md#L2	Guide names the tool or family; operational assurance ungraded
+PVS	Existing	https://github.com/stuff-of-awe/awesome-pvs/blob/7db079b1bdf0bcb5b3c0915d14a38fab8d1fd6c3/README.md#L2	Title and brief scope only; focused starter draft https://github.com/stuff-of-awe/awesome-pvs/pull/2
+ACL2	Starter	https://github.com/stuff-of-awe/awesome-acl2/blob/4e4828fce590e162396791cfa6817d1cf264fe81/README.md#L2	Guide names the tool or family; operational assurance ungraded
+HOL4	Existing	https://github.com/stuff-of-awe/awesome-hol4/blob/12a716c70743defee3529f57dfb478b438c55253/README.md#L2	Guide names the tool or family; operational assurance ungraded
+Idris2	Existing	https://github.com/stuff-of-awe/awesome-idris2/blob/8f712d1bb9df0debf3ec54f5be68e89dfc145a06/README.adoc#L24	Guide names the tool or family; operational assurance ungraded
+Lean3	Starter	https://github.com/stuff-of-awe/awesome-lean/blob/ce4050e769eb68ab54f7ff456e1a8f2e3b7d625a/README.md#L15	Legacy-version porting caveat
+Dedukti	Starter	https://github.com/stuff-of-awe/awesome-dedukti/blob/0a831af963f36308caa57550a0f52c800e9d4277/README.md#L2	Guide names the tool or family; operational assurance ungraded
+ACL2s	Starter	https://github.com/stuff-of-awe/awesome-acl2/blob/4e4828fce590e162396791cfa6817d1cf264fe81/README.md#L2	Guide names the tool or family; operational assurance ungraded
+IsabelleZF	Starter	https://github.com/stuff-of-awe/awesome-isabelle/blob/b95bbcf4e08f73ba54d939f7a2507998c27dfc30/README.md#L4	Object-logic caveat
+CubicalAgda	Existing	https://github.com/stuff-of-awe/awesome-agda/blob/b49f45b25b58648d56b25c4a77c0e5aa0bcc7023/README.adoc#L41	Guide names the tool or family; operational assurance ungraded
+Rocq	Existing	https://github.com/stuff-of-awe/awesome-coq/blob/8aaeff1a559b4e94749a2a276b37cea54f26fdd5/README.adoc#L102	Guide names the tool or family; operational assurance ungraded
+MizAR	Existing	https://github.com/stuff-of-awe/awesome-mizar/blob/2be10354528c9bc227ab46f4903d4fa24e354db4/README.md#L2	Guide names the tool or family; operational assurance ungraded
+Vampire	Starter	https://github.com/stuff-of-awe/awesome-vampire/blob/f688dd080ca9e49273a2f9323643921780deb523/README.adoc#L2	Guide names the tool or family; operational assurance ungraded
+EProver	Starter	https://github.com/stuff-of-awe/awesome-eprover/blob/61344a6f487b2be3ca4029cc4d6b25c7077badbf/README.md#L10	Guide names the tool or family; operational assurance ungraded
+SPASS	Family starter	https://github.com/stuff-of-awe/awesome-automated-theorem-proving/blob/397948c1c7c3c55050437c2b657ef4bc098bc4bf/README.md#L12	Guide names the tool or family; operational assurance ungraded
+Leo3	Family starter	https://github.com/stuff-of-awe/awesome-automated-theorem-proving/blob/397948c1c7c3c55050437c2b657ef4bc098bc4bf/README.md#L16	Guide names the tool or family; operational assurance ungraded
+Zipperposition	Family starter	https://github.com/stuff-of-awe/awesome-automated-theorem-proving/blob/397948c1c7c3c55050437c2b657ef4bc098bc4bf/README.md#L17	Guide names the tool or family; operational assurance ungraded
+Z3	Starter	https://github.com/stuff-of-awe/awesome-z3/blob/ea93bdab1dd1b2abf642c4741ae486cd51ca1bef/README.md#L2	Guide names the tool or family; operational assurance ungraded
+CVC5	Starter	https://github.com/stuff-of-awe/awesome-cvc5/blob/b033c0bcb595991d769f88c349fb1ce12dd489be/README.md#L2	Guide names the tool or family; operational assurance ungraded
+CaDiCaL	Family starter	https://github.com/stuff-of-awe/awesome-sat-solvers/blob/3a849f2cc70f0637c7014937ac3bf711f1b09cde/README.md#L10	Guide names the tool or family; operational assurance ungraded
+Kissat	Family starter	https://github.com/stuff-of-awe/awesome-sat-solvers/blob/3a849f2cc70f0637c7014937ac3bf711f1b09cde/README.md#L11	Guide names the tool or family; operational assurance ungraded
+MiniSat	Family starter	https://github.com/stuff-of-awe/awesome-sat-solvers/blob/3a849f2cc70f0637c7014937ac3bf711f1b09cde/README.md#L12	Guide names the tool or family; operational assurance ungraded
+FStar	Starter	https://github.com/stuff-of-awe/awesome-fstar/blob/0d02e544f4c448822f62b793d3f115f812b310da/README.md#L2	Guide names the tool or family; operational assurance ungraded
+Dafny	Starter	https://github.com/stuff-of-awe/awesome-dafny/blob/88cb992f4316256e4572edecf421f5d685c471aa/README.md#L2	Guide names the tool or family; operational assurance ungraded
+Why3	Starter	https://github.com/stuff-of-awe/awesome-why3/blob/39d3c2f8100168a830377943967819813e0a2ab3/README.md#L2	Guide names the tool or family; operational assurance ungraded
+ProB	Family starter	https://github.com/stuff-of-awe/awesome-model-checking/blob/77d0b76cb7c9a5cf357c1edad46e55c343b12b89/README.md#L4	Guide names the tool or family; operational assurance ungraded
+EasyCrypt	Family starter	https://github.com/stuff-of-awe/awesome-protocol-verification/blob/513ddb39f2df923ec8984bb9b871f1974b74b299/README.md#L16	Guide names the tool or family; operational assurance ungraded
+CryptoVerif	Family starter	https://github.com/stuff-of-awe/awesome-protocol-verification/blob/513ddb39f2df923ec8984bb9b871f1974b74b299/README.md#L18	Guide names the tool or family; operational assurance ungraded
+SPIN	Family starter	https://github.com/stuff-of-awe/awesome-model-checking/blob/77d0b76cb7c9a5cf357c1edad46e55c343b12b89/README.md#L16	Guide names the tool or family; operational assurance ungraded
+TLC	Family starter	https://github.com/stuff-of-awe/awesome-model-checking/blob/77d0b76cb7c9a5cf357c1edad46e55c343b12b89/README.md#L10	Guide names the tool or family; operational assurance ungraded
+Alloy	Family starter	https://github.com/stuff-of-awe/awesome-model-checking/blob/77d0b76cb7c9a5cf357c1edad46e55c343b12b89/README.md#L12	Guide names the tool or family; operational assurance ungraded
+Prism	Family starter	https://github.com/stuff-of-awe/awesome-model-checking/blob/77d0b76cb7c9a5cf357c1edad46e55c343b12b89/README.md#L17	Guide names the tool or family; operational assurance ungraded
+UPPAAL	Family starter	https://github.com/stuff-of-awe/awesome-model-checking/blob/77d0b76cb7c9a5cf357c1edad46e55c343b12b89/README.md#L22	Guide names the tool or family; operational assurance ungraded
+Tamarin	Family starter	https://github.com/stuff-of-awe/awesome-protocol-verification/blob/513ddb39f2df923ec8984bb9b871f1974b74b299/README.md#L10	Guide names the tool or family; operational assurance ungraded
+ProVerif	Family starter	https://github.com/stuff-of-awe/awesome-protocol-verification/blob/513ddb39f2df923ec8984bb9b871f1974b74b299/README.md#L12	Guide names the tool or family; operational assurance ungraded
+Nitpick	Starter	https://github.com/stuff-of-awe/awesome-isabelle/blob/b95bbcf4e08f73ba54d939f7a2507998c27dfc30/README.md#L7	Guide names the tool or family; operational assurance ungraded
+GLPK	Family starter	https://github.com/stuff-of-awe/awesome-constraint-solving/blob/c61b63472f2dde48103f8b98dd3ec3aa6e6f7c3a/README.md#L16	Guide names the tool or family; operational assurance ungraded
+SCIP	Family starter	https://github.com/stuff-of-awe/awesome-constraint-solving/blob/c61b63472f2dde48103f8b98dd3ec3aa6e6f7c3a/README.md#L12	Guide names the tool or family; operational assurance ungraded
+MiniZinc	Family starter	https://github.com/stuff-of-awe/awesome-constraint-solving/blob/c61b63472f2dde48103f8b98dd3ec3aa6e6f7c3a/README.md#L10	Guide names the tool or family; operational assurance ungraded
+ORTools	Family starter	https://github.com/stuff-of-awe/awesome-constraint-solving/blob/c61b63472f2dde48103f8b98dd3ec3aa6e6f7c3a/README.md#L17	Guide names the tool or family; operational assurance ungraded
