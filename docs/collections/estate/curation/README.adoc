@@ -47,6 +47,10 @@ curators have yet to accept these additions. The resulting status is
 family starter. All project links refer to the tool or documented component
 named in the row. Frama-C coverage is scoped to WP, TypedWasm is an estate
 adapter, and agsyHOL is represented by a dated competition description.
-No execution claim follows from an entry. The MetTeL2 research page was
-discoverable through its academic project listing; the workstation HTTP
-check timed out. The entry's link health should be checked again.
+No execution claim follows from an entry. The MetTeL2 entry links the
+authors' system description in Manchester's institutional archive.
+
+Run `bash scripts/check-collection-evidence.sh` from the repository
+root to check the pinned entries for all 100 non-internal variants and
+the supplementary PVS and checker evidence. The hosted collection
+evidence workflow runs the same check when these tables change.
