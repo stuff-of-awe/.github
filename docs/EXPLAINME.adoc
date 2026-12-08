@@ -79,15 +79,16 @@ How this is implemented:
 
 * `dependabot.yml` watches the Dependabot-supported ecosystems the estate
   actually uses: `github-actions`, `cargo`, `mix` (Elixir), `docker`.
-* `dependabot-automerge.yml` only *offers* auto-merge for a PR
-  whose immutable author ID and login match Dependabot, whose semver update is
-  patch or minor, and (for security updates) whose advisory is independently
-  established as low or medium severity; unknown/high/critical advisories
-  fail closed. This is not an unconditional merge policy or proof of green CI.
-* During the 2026-11-15 Stuff of Awe merge-control incident, repository
-  auto-merge is disabled where possible and default-branch review/check
-  rulesets block premature merging. This containment remains in force
-  until a verified review and release process is restored.
+* `dependabot-automerge.yml` offers auto-merge only for Dependabot security
+  patches and minor updates. It verifies the author's account ID and login,
+  checks the advisory against the dependency, and requires low or medium
+  severity with a numeric CVSS score below 7. Routine updates require review.
+* The https://github.com/stuff-of-awe/.github/issues/17[incident response]
+  calls for disabled native auto-merge, independent approval, resolved review
+  conversations and passing checks on the latest commit. The template's
+  `.github/rulesets/base.json` alone requires zero approvals and lists no
+  status checks. Inspect the installed rulesets, their bypass actors and the
+  effective rules for the target branch before relying on these safeguards.
 
 Caveat:
 

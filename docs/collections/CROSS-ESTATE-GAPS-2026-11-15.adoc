@@ -2,9 +2,10 @@
 = Cross-estate prover, solver and proof-checker coverage: 2026-11-15
 :toc:
 
-*Status*: targeted reconnaissance and release plan, *not* a claim of exhaustive
-source-file inspection, available installations, live backend testing, or
-released collections. No new repositories were created by this audit.
+*Historical snapshot.* Counts, gaps and release priorities below describe
+the estate before the eleven starter collections were registered on 2026-11-15.
+For the subsequent mapping, see the link:CATALOGUE.adoc[collection ledger].
+This audit sampled source files. It did not run the backends.
 
 == Baseline and counting rules
 
@@ -54,10 +55,10 @@ not successful invocation in current CI or soundness of the result.
 |Metadatastician
 |https://github.com/metadatastician/MetaManifold-Evidence/blob/main/lean/All.lean[Lean proof source];
  https://github.com/metadatastician/paint-type/blob/main/verification/proofs/lean4/ApiTypes.lean[Lean 4 proof source];
- https://github.com/metadatastician/vordr/blob/main/docs/SPARK-VERIFICATION.md[planned SPARK interface]
-|Lean already has its own starter. Vörðr's SPARK material is
- *specifications-only, uncompiled and using C stubs at runtime*;
- it is a proposed consumer/interface, not evidence of an executed proof.
+ https://github.com/metadatastician/vordr/blob/017616c5e31db41c9bd667d2aa35298cab8b81ab/docs/SPARK-VERIFICATION.md#current-status[Vörðr SPARK build status]
+|Lean already has its own starter. On 2026-01-24 Vörðr reported successful
+ compilation with GNAT. Its development environment lacked GNATprove and
+ formal verification was pending. This audit did not reproduce the build.
  GNATprove/SPARK remains partly documented in awesome-provable.
 
 |Catachresis Colloquium
