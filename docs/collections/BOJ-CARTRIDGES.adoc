@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
 = BoJ cartridge directory
 :registry: https://github.com/hyperpolymath/boj-server-cartridges/tree/a47c397bc48f92ece4cb1b6b391f1c9f9596c063
 
