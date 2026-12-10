@@ -12,6 +12,7 @@
 #
 # Usage:
 #   deed-field.sh DEED PATH KEY           first value of :KEY in the clause at PATH
+#   deed-field.sh --unique-string DEED PATH KEY   exactly one clause and one string field
 #   deed-field.sh --list DEED PATH KEY    the items of the list :KEY ( … ), one per line
 #   deed-field.sh --clause DEED PATH      the clause, one token per line (for hashing)
 #   deed-field.sh --has DEED PATH         exit 0 iff the clause exists
@@ -40,7 +41,7 @@ set -euo pipefail
 
 mode=value
 case "${1:-}" in
-  --list|--clause|--has|--uuid) mode="${1#--}"; shift ;;
+  --list|--clause|--has|--uuid|--unique-string) mode="${1#--}"; shift ;;
   --find)
     shopt -s nullglob
     deeds=("${2:-.}"/*_chora.deed)
@@ -103,13 +104,20 @@ function close_of(o,   d, t) {
   return 0
 }
 # First direct child clause of the clause opening at o whose head is name.
-function child(o, name,   e, t, d) {
+function child(o, name,   e, t, d, found) {
   e = close_of(o); d = 0
   for (t = o + 1; t < e; t++) {
-    if (tok[t] == "(") { if (d == 0 && tok[t + 1] == "A" name) return t; d++ }
+    if (tok[t] == "(") {
+      if (d == 0 && tok[t + 1] == "A" name) {
+        if (mode != "unique-string") return t
+        if (found) return 0
+        found = t
+      }
+      d++
+    }
     else if (tok[t] == ")") d--
   }
-  return 0
+  return found
 }
 # A value token rendered for output: the type tag dropped, #t/#f as true/false.
 function show(x) {
@@ -137,6 +145,10 @@ END {
     if (tok[t] == ")") { d--; continue }
     if (d != 0 || tok[t] != "A:" key) continue
     nx = tok[t + 1]
+    if (mode == "unique-string") {
+      if (++matches > 1 || substr(nx, 1, 1) != "S") exit 1
+      value = show(nx); continue
+    }
     if (mode == "value") {
       if (nx == "(" || nx == ")" || nx == "") exit 1
       # A tagged literal such as #u5"github.com/o/r" prints its string.
@@ -152,6 +164,7 @@ END {
     }
     exit 0
   }
+  if (mode == "unique-string" && matches == 1) { print value; exit 0 }
   exit 1
 }
 ' "$deed"

@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Estate prover evidence, 8 December 2026
+
+The census began at 12:39:14 UTC. The four owner listings yielded 550
+distinct repository IDs. Of these, 549 had default-branch commits and
+one public repository was empty. All 549 pinned trees were scanned.
+Across the four owners the scanner visited 315,683 tree entries. It found
+candidate signals in 545 repositories and recorded four no-match results.
+The full restricted inventory records 443 path exceptions.
+
+[cols="2,1,1,1",options="header"]
+|===
+|Owner |Accessible |Public |Pinned heads
+|hyperpolymath |399 |357 |398
+|metadatastician |56 |47 |56
+|catachresis-colloquium |53 |48 |53
+|stuff-of-awe |42 |42 |42
+|===
+
+The link:manifest.tsv[public manifest] covers 494 repositories. The
+link:summary.tsv[per-repository results] account for all 286,107 public
+tree entries. The 493 nonempty public repositories all contained a
+candidate, often in shared labels, CI templates or documentation.
+link:hits.tsv.gz[Download the 35,067 public candidate groups] and
+decompress with `gzip -dc hits.tsv.gz`. Each group records the number of
+matching files and a representative path, line and spelling. Use the
+link:exceptions.tsv[247 public path exceptions] to identify exclusions:
+34 large files, 4 LFS pointers, 59 submodules and 150 symlinks.
+The scanner also excludes binary and non-UTF-8 content.
+
+== Reading the evidence
+
+[cols="1,3",options="header"]
+|===
+|Claim |Reviewed evidence and limit
+|Declared variant
+|The https://github.com/hyperpolymath/echidna/blob/2d29c3627fa2ce2a0b38bf7fe2fed917275c61c8/crates/echidna-core/src/prover_kind.rs[ECHIDNA enum] has 141 declarations. Its HP-family predicate includes 41. The parser accepts `lean4` and `hol_light` as aliases. See link:variants.tsv[the complete inventory].
+|Source adapter or artifact
+|https://github.com/catachresis-colloquium/Proof-of-Work/blob/362a462bbf1e7feb88c9b936b984fa88014daefc/src/verification/z3_integration.rs#L8-L25[Proof-of-Work] constructs example Z3 terms and records a soundness obligation. Its source ignores the level argument. https://github.com/metadatastician/MetaManifold-Evidence/blob/971b89aca8882056f15c90d968f4b57962c8de16/lean/All.lean#L4-L12[MetaManifold-Evidence] imports a Lean proof suite. https://github.com/hyperpolymath/proven-cicd-and-workflows/blob/cf991ee0fa2da7e0efa92246179a58066faddad5/actions/creusot-check/check.sh[Creusot action] implements a tool-availability check and proof mode. These are source observations.
+|Observed external invocation
+|The https://github.com/stuff-of-awe/boj-server-cartridges/actions/runs/46415079452[BoJ hosted job] passed its valid/altered witness step. Its https://github.com/stuff-of-awe/boj-server-cartridges/blob/a47c397bc48f92ece4cb1b6b391f1c9f9596c063/.github/workflows/proof-checker.yml[workflow] pins the CakeML LPR checker at `033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2`.
+|Replayable certificate
+|The https://github.com/stuff-of-awe/boj-server-cartridges/blob/a47c397bc48f92ece4cb1b6b391f1c9f9596c063/cartridges/domains/formal-verification/proof-mcp/tests/public-lpr.sh[script] copies upstream `example.cnf` and `example.lpr`, removes the final inference from a second copy, invokes the checker, and compares verdicts across the routes. The expected outcomes are acceptance and rejection respectively.
+|Mechanised checker correctness
+|The https://cakeml.org/checkers.html[CakeML checker project] describes verification for named implementations and specified certificate semantics. Record the theorem and artifact correspondence before applying such a result to another binary or service.
+|End-to-end verified execution
+|https://cakeml.org/candle/[Candle's upstream theorem] covers the soundness of its theorem-printing channel under stated machine assumptions. The BoJ replay provides a concrete execution result. A whole-service correctness proof for BoJ remains unestablished here.
+|===
+
+== Confidence and reproduction
+
+All machine-generated identifiers and extensions are low-confidence
+discovery evidence. Common names and overloaded parser aliases can yield
+false positives. A reviewed line can support a high-confidence statement
+about the source at that commit. Operational claims require run evidence.
+For example, a classifier file containing `Z3` establishes a label rule.
+The program consuming Z3 and its outstanding obligation are separately
+identified above. A no-match result is relative to the vocabulary,
+file encodings and size limit. A fresh fetch and second scan reproduced all
+three per-repository output files byte-for-byte for eight repositories:
+one public example from each owner and all four restricted no-match results.
+
+Use link:../../../../scripts/prover-audit/README.adoc[the reproduction commands]
+with `manifest.tsv` and the pinned ECHIDNA source. Decode the compressed
+hits before byte comparison. The restricted companion uses the same
+schema and contains the full manifest, findings, summaries and exceptions.
+It stays within the original operator's access boundary.
+
+Regenerate the declaration table with
+`julia scripts/prover-audit/variants.jl kind.rs > variants.tsv`.
+The parser-spelling column lists literal alternatives in the pinned
+implementation of `FromStr`.

@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Reproduce the prover audit
+
+Use Julia (standard library only), Git, and an authenticated GitHub CLI.
+Run the following commands from this directory. Use a restricted working
+directory for the full census, cache and log. The public manifest contains
+only repositories marked PUBLIC when the census was taken.
+
+[source,sh]
+----
+julia test.jl
+julia census.jl /path/to/restricted/snapshot
+git -C /path/to/echidna show "$ECHIDNA_SHA:crates/echidna-core/src/prover_kind.rs" > kind.rs
+julia -t 2 scan.jl /path/to/restricted/snapshot/all.tsv kind.rs /path/to/restricted/cache 2
+julia report.jl /path/to/restricted/snapshot/all.tsv kind.rs /path/to/restricted/cache /path/to/public-report public
+julia report.jl /path/to/restricted/snapshot/all.tsv kind.rs /path/to/restricted/cache /path/to/restricted/report restricted
+----
+
+For a public replay, use the published public manifest in place of
+`all.tsv` and obtain the ECHIDNA SHA from that manifest. Git must be able
+to fetch the named commits. Configure Git's credential helper for private
+repositories. Set `AUDIT_TMPDIR` to a private, disk-backed directory with
+room for one shallow bare repository per worker. Rerun a failed scan using
+the same manifest, source and cache. Successful results are atomic and
+keyed by the manifest row, scanner implementation and vocabulary source.
+Refresh visibility before publishing evidence from a previous capture.
+
+== TSV schema v1
+
+The manifest records repository node ID, canonical name, visibility,
+fork/archive/empty flags, branch, full commit ID and capture start in UTC.
+The stable ID also identifies a repository after a rename or transfer.
+The scanner reads Git objects without checking out or running project code.
+For each repository the summary records tree entry count, number of groups,
+and count of tree exceptions. A scan failure appears as `incomplete`.
+
+The hits table records the tool, signal, path-based provenance, number of
+matching files and one representative per group (lexicographically first
+escaped path, then line). Construct the evidence URL as
+`https://github.com/{repository}/blob/{sha}/{escaped_path}#L{line}`.
+An extension is a candidate artifact. An identifier is a lexical lead,
+including possible homonyms. A workflow path records configuration.
+All automated hits have candidate confidence. Cite a reviewed source or
+run separately for any stronger claim. A proof extension in a shared
+template and a successful checker replay carry different evidence.
+
+The content pass examines UTF-8 text up to 4 MiB, excluding binary
+content. Symlinks, submodule entries, LFS pointers and larger blobs have
+individual exception rows. Match counts cover this search surface only.
+The vocabulary combines pinned ECHIDNA names and parser spellings with
+supplementary identifiers and proof-file formats. A negative search result
+can miss other spellings, formats, generators or tools.
