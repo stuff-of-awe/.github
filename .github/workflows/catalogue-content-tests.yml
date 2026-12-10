@@ -1,0 +1,29 @@
+name: Catalogue validator tests
+on:
+  pull_request:
+    paths:
+      - '.github/actions/catalogue-content/**'
+      - '.github/workflows/catalogue-content-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/actions/catalogue-content/**'
+      - '.github/workflows/catalogue-content-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Stage example catalogue in this checkout
+        run: cp .github/actions/catalogue-content/example.md README.md
+      - uses: ./.github/actions/catalogue-content
+        with:
+          readme: README.md
+          resources: |
+            https://example.org/manual
+            https://example.org/source
+      - run: julia --startup-file=no .github/actions/catalogue-content/test.jl

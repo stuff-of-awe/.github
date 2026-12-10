@@ -3,9 +3,9 @@
 :revdate: 2026-11-15
 
 This is an *aspect-oriented source inspection*, not an executed CI/proof
-report and not a complete enumeration of the estate. Eight capped code
-search queries (GNATprove, Creusot, Verus, Aeneas, Lean 4, Z3, SPARK)
-were issued across selected default-branch files in the
+report and not a complete enumeration of the estate. The sample records
+seven search terms (GNATprove, Creusot, Verus, Aeneas, Lean 4, Z3, SPARK)
+across selected default-branch files in the
 `hyperpolymath`, `metadatastician`, and `catachresis-colloquium` organisations;
 each GitHub search was capped at *20 hits*. Searches can omit repositories,
 nondefault branches, generated artefacts and unindexed data. For exhaustive
@@ -58,8 +58,9 @@ not evidence of 141 installed and executable backend binaries.
 
 |Metadatastician / vordr
 |https://github.com/metadatastician/vordr/blob/017616c5e31db41c9bd667d2aa35298cab8b81ab/docs/SPARK-VERIFICATION.md[SPARK design documentation]
-|Specs-only, uncompiled and C-stub-backed at runtime per upstream
- documentation; no executable GNATprove consumer/proof result can be inferred.
+|The upstream status dated 2026-01-24 reports compilation with GNAT.
+ GNATprove was unavailable in that environment. The audit found no proof
+ result in the cited status.
 
 |Catachresis Colloquium / universal-modding-studio
 |https://github.com/catachresis-colloquium/universal-modding-studio/blob/7cf50bedf037025b6b38f870711a01b8b4a48deb/scripts/proof-check-spark.sh[fail-closed SPARK checker script]
