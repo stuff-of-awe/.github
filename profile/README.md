@@ -32,11 +32,7 @@ These collections are at different stages of development. A local repository is 
 
 New **starter** collections: [ACL2/ACL2s](https://github.com/stuff-of-awe/awesome-acl2) · [Dafny](https://github.com/stuff-of-awe/awesome-dafny) · [Why3/WhyML](https://github.com/stuff-of-awe/awesome-why3) · [E theorem prover](https://github.com/stuff-of-awe/awesome-eprover) · [Dedukti/Lambdapi](https://github.com/stuff-of-awe/awesome-dedukti) · [proof checkers and verified machines](https://github.com/stuff-of-awe/awesome-proof-checking) · [automated theorem proving](https://github.com/stuff-of-awe/awesome-automated-theorem-proving) · [SAT solving](https://github.com/stuff-of-awe/awesome-sat-solvers) · [model checking](https://github.com/stuff-of-awe/awesome-model-checking) · [protocol verification](https://github.com/stuff-of-awe/awesome-protocol-verification) · [constraint solving](https://github.com/stuff-of-awe/awesome-constraint-solving).
 
-These lists have original source annotations and contribution guidance, but no
-independently executed proof/certificate receipts or committed curator. Each
-family covers several ECHIDNA names without treating every name as a separate
-product. The [coverage ledger](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/CATALOGUE.adoc)
-distinguishes actual starters from remaining gaps.
+The [December collection review](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/estate/curation/README.adoc) traces the 54 November research topics to annotated entries. The [estate audit](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/estate/2026-12-08/README.adoc) provides pinned source paths, a downloadable public inventory and a worked certificate-replay example.
 
 ## A home for provers and solvers
 

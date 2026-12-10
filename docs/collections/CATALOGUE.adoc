@@ -2,9 +2,20 @@
 = Provers, solvers and mathematical tools: coverage ledger
 :toc:
 
-Baseline reviewed 2026-11-07; new collection mapping reviewed 2026-11-15.
+== Coverage reviewed 8 December 2026
 
-== Follow-up audit (2026-11-15)
+The inventory below covers all 141 declarations in the December ECHIDNA snapshot.
+Of its 100 non-internal variants, 10 have Existing collections, 16 have Starter
+entries and 74 have Family starter entries. The 41 internal dispatch variants
+retain their individual rows. The November backlog is accounted for without a
+new repository per tool.
+
+The link:estate/curation/README.adoc[collection decisions] trace every row to
+its source. The link:estate/2026-12-08/README.adoc[estate audit] records 550
+accessible repositories, 549 pinned heads, one empty repository, and the
+limits of the source evidence. It includes the public manifest and results.
+
+== Historical follow-up audit (2026-11-15)
 
 The link:CROSS-ESTATE-GAPS-2026-11-15.adoc[cross-estate reconnaissance and checker inventory] reconciles the existing 141-variant ledger with targeted source evidence from Hyperpolymath, Metadatastician and Catachresis Colloquium. It also distinguishes verified proof machines, independent checkers, certificate formats and proof-exchange systems. The follow-up is a partial audit; it does not change this ledger's 2026-11-07 review date or promote any Planned repository to Existing.
 
@@ -33,7 +44,7 @@ Their coverage does *not* establish tested integrations or independently checked
 proof results. Curators remain unassigned, review is still pending, and the
 temporary incident-containment merge rulesets remain active.
 
-The 100 non-internal variants now count as *11 Existing*, *15 Starter*,
+On 15 November the 100 non-internal variants counted as *11 Existing*, *15 Starter*,
 *20 Family starter* and *54 Planned*. The other 41 internal dispatcher types
 remain internal. Counts classify variant rows rather than unique systems.
 
@@ -44,7 +55,7 @@ logic and formal-methods communities. ECHIDNA supplies an initial coverage floor
 not a boundary: resources need not integrate with ECHIDNA or belong to our estate.
 
 This ledger accounts for all *141 declared ProverKind variants* in
-https://github.com/hyperpolymath/echidna/blob/a81467bbbf0b142dc016eda7c9b16b55d3962734/crates/echidna-core/src/prover_kind.rs[ECHIDNA at commit a81467b].
+https://github.com/hyperpolymath/echidna/blob/2d29c3627fa2ce2a0b38bf7fe2fed917275c61c8/crates/echidna-core/src/prover_kind.rs[ECHIDNA at commit 2d29c36].
 There are 100 entries outside the contiguous 41-entry internal dispatcher family.
 These are declaration counts, not counts of independent products, tested adapters,
 working installations or completed collections. Aliases and related ecosystems
@@ -60,7 +71,7 @@ share a collection where appropriate.
 per variant. Prefer a useful family collection or an existing maintained
 upstream list when several tools belong together.
 
-The upstream awesome-list survey is preliminary, not exhaustive. A search that
+The link:estate/curation/README.adoc[December survey] records dated name queries, broader sources and direct matches. A search that
 finds no exact name does not establish that no useful collection exists.
 
 == Existing collections beyond the baseline
@@ -92,23 +103,23 @@ F# and F* are different languages; awesome-fsharp does not cover ECHIDNA's FStar
 |Metamath |https://github.com/stuff-of-awe/awesome-metamath[awesome-metamath] |Existing
 |HOLLight |https://github.com/stuff-of-awe/awesome-hol-light[awesome-hol-light] |Existing
 |Mizar |https://github.com/stuff-of-awe/awesome-mizar[awesome-mizar] |Existing
-|PVS |https://github.com/stuff-of-awe/awesome-pvs[awesome-pvs] |Existing
+|PVS |https://github.com/stuff-of-awe/awesome-pvs[awesome-pvs] |Starter
 |ACL2 |https://github.com/stuff-of-awe/awesome-acl2[awesome-acl2] |Starter
 |HOL4 |https://github.com/stuff-of-awe/awesome-hol4[awesome-hol4] |Existing
 |Idris2 |https://github.com/stuff-of-awe/awesome-idris2[awesome-idris2] |Existing
 |Lean3 |https://github.com/stuff-of-awe/awesome-lean[awesome-lean] |Starter
-|TLAPS |`awesome-tlaps` |Planned
-|Twelf |`awesome-twelf` |Planned
-|Nuprl |`awesome-nuprl` |Planned
-|Minlog |`awesome-minlog` |Planned
-|Abella |`awesome-abella` |Planned
+|TLAPS |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|Twelf |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|Nuprl |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|Minlog |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|Abella |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
 |Dedukti |https://github.com/stuff-of-awe/awesome-dedukti[awesome-dedukti] |Starter
 |ACL2s |https://github.com/stuff-of-awe/awesome-acl2[awesome-acl2] |Starter
 |IsabelleZF |https://github.com/stuff-of-awe/awesome-isabelle[awesome-isabelle] |Starter
-|Naproche |`awesome-naproche` |Planned
-|Matita |`awesome-matita` |Planned
-|Arend |`awesome-arend` |Planned
-|Athena |`awesome-athena` |Planned
+|Naproche |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|Matita |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|Arend |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|Athena |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
 |CubicalAgda |https://github.com/stuff-of-awe/awesome-agda[awesome-agda] |Existing
 |Rocq |https://github.com/stuff-of-awe/awesome-coq[awesome-coq] |Existing
 |MizAR |https://github.com/stuff-of-awe/awesome-mizar[awesome-mizar] |Existing
@@ -123,19 +134,19 @@ F# and F* are different languages; awesome-fsharp does not cover ECHIDNA's FStar
 |EProver |https://github.com/stuff-of-awe/awesome-eprover[awesome-eprover] |Starter
 |SPASS |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
 |Leo3 |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
-|Satallax |`awesome-satallax` |Planned
-|Lash |`awesome-lash` |Planned
-|AgsyHOL |`awesome-agsyhol` |Planned
-|IProver |`awesome-iprover` |Planned
-|Princess |`awesome-princess` |Planned
-|Twee |`awesome-twee` |Planned
-|MetiTarski |`awesome-metitarski` |Planned
-|MleanCoP |`awesome-mleancop` |Planned
-|IleanCoP |`awesome-ileancop` |Planned
-|NanoCoP |`awesome-nanocop` |Planned
-|MetTeL2 |`awesome-mettel2` |Planned
+|Satallax |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|Lash |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|AgsyHOL |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|IProver |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|Princess |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|Twee |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|MetiTarski |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|MleanCoP |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|IleanCoP |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|NanoCoP |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|MetTeL2 |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
 |Zipperposition |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
-|Prover9 |`awesome-prover9` |Planned
+|Prover9 |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
 |===
 
 === SMT, SAT and arithmetic
@@ -145,15 +156,15 @@ F# and F* are different languages; awesome-fsharp does not cover ECHIDNA's FStar
 |ECHIDNA variant |Collection destination |State
 |Z3 |https://github.com/stuff-of-awe/awesome-z3[awesome-z3] |Starter
 |CVC5 |https://github.com/stuff-of-awe/awesome-cvc5[awesome-cvc5] |Starter
-|AltErgo |`awesome-altergo` |Planned
-|Qepcad |`awesome-qepcad` |Planned
-|Redlog |`awesome-redlog` |Planned
+|AltErgo |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
+|Qepcad |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
+|Redlog |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
 |CaDiCaL |https://github.com/stuff-of-awe/awesome-sat-solvers[awesome-sat-solvers] |Family starter
 |Kissat |https://github.com/stuff-of-awe/awesome-sat-solvers[awesome-sat-solvers] |Family starter
 |MiniSat |https://github.com/stuff-of-awe/awesome-sat-solvers[awesome-sat-solvers] |Family starter
-|DReal |`awesome-dreal` |Planned
-|OpenSmt |`awesome-opensmt` |Planned
-|SmtRat |`awesome-smt-rat` |Planned
+|DReal |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
+|OpenSmt |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
+|SmtRat |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
 |===
 
 === Program verification and type systems
@@ -164,24 +175,24 @@ F# and F* are different languages; awesome-fsharp does not cover ECHIDNA's FStar
 |FStar |https://github.com/stuff-of-awe/awesome-fstar[awesome-fstar] |Starter
 |Dafny |https://github.com/stuff-of-awe/awesome-dafny[awesome-dafny] |Starter
 |Why3 |https://github.com/stuff-of-awe/awesome-why3[awesome-why3] |Starter
-|GNATprove |`awesome-gnatprove` |Planned
-|Stainless |`awesome-stainless` |Planned
-|LiquidHaskell |`awesome-liquidhaskell` |Planned
-|Imandra |`awesome-imandra` |Planned
-|TypedWasm |`awesome-typedwasm` |Planned
-|CBMC |`awesome-cbmc` |Planned
-|SeaHorn |`awesome-seahorn` |Planned
-|FramaC |`awesome-framac` |Planned
-|Viper |`awesome-viper` |Planned
-|KeY |`awesome-key` |Planned
-|GPUVerify |`awesome-gpuverify` |Planned
-|Faial |`awesome-faial` |Planned
-|Cameleer |`awesome-cameleer` |Planned
-|Boogie |`awesome-boogie` |Planned
-|LambdaProlog |`awesome-lambdaprolog` |Planned
-|Mercury |`awesome-mercury` |Planned
-|CSI |`awesome-csi` |Planned
-|AProVE |`awesome-aprove` |Planned
+|GNATprove |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|Stainless |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|LiquidHaskell |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|Imandra |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|TypedWasm |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|CBMC |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|SeaHorn |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|FramaC |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|Viper |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|KeY |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|GPUVerify |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|Faial |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|Cameleer |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|Boogie |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
+|LambdaProlog |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|Mercury |https://github.com/stuff-of-awe/awesome-provable[awesome-provable] |Family starter
+|CSI |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|AProVE |https://github.com/stuff-of-awe/awesome-program-verification[awesome-program-verification] |Family starter
 |===
 
 === Models, protocols and knowledge
@@ -189,25 +200,25 @@ F# and F* are different languages; awesome-fsharp does not cover ECHIDNA's FStar
 [cols="1,2,1",options="header"]
 |===
 |ECHIDNA variant |Collection destination |State
-|KeYmaeraX |`awesome-keymaerax` |Planned
-|ELK |`awesome-elk` |Planned
-|Konclude |`awesome-konclude` |Planned
-|Storm |`awesome-storm` |Planned
+|KeYmaeraX |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
+|ELK |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|Konclude |https://github.com/stuff-of-awe/awesome-automated-theorem-proving[awesome-automated-theorem-proving] |Family starter
+|Storm |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
 |ProB |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
 |EasyCrypt |https://github.com/stuff-of-awe/awesome-protocol-verification[awesome-protocol-verification] |Family starter
 |CryptoVerif |https://github.com/stuff-of-awe/awesome-protocol-verification[awesome-protocol-verification] |Family starter
 |SPIN |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
-|NuSMV |`awesome-nusmv` |Planned
+|NuSMV |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
 |TLC |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
 |Alloy |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
 |Prism |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
 |UPPAAL |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
 |Tamarin |https://github.com/stuff-of-awe/awesome-protocol-verification[awesome-protocol-verification] |Family starter
 |ProVerif |https://github.com/stuff-of-awe/awesome-protocol-verification[awesome-protocol-verification] |Family starter
-|ABC |`awesome-abc` |Planned
+|ABC |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
 |Nitpick |https://github.com/stuff-of-awe/awesome-isabelle[awesome-isabelle] |Starter
-|Nunchaku |`awesome-nunchaku` |Planned
-|UppaalStratego |`awesome-uppaal` |Planned
+|Nunchaku |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
+|UppaalStratego |https://github.com/stuff-of-awe/awesome-model-checking[awesome-model-checking] |Family starter
 |===
 
 === Constraint programming and optimisation
@@ -218,7 +229,7 @@ F# and F* are different languages; awesome-fsharp does not cover ECHIDNA's FStar
 |GLPK |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
 |SCIP |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
 |MiniZinc |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
-|Chuffed |`awesome-chuffed` |Planned
+|Chuffed |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
 |ORTools |https://github.com/stuff-of-awe/awesome-constraint-solving[awesome-constraint-solving] |Family starter
 |===
 
