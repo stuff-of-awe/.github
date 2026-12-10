@@ -1,0 +1,26 @@
+name: Catalogue content
+description: Check named sections and curated resources in the rendered collection README
+inputs:
+  readme:
+    description: Root catalogue README.md or README.adoc
+    required: true
+  resources:
+    description: Distinct curated HTTPS destinations, one per line
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
+      with:
+        version: '1'
+    - name: Install catalogue renderers
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends asciidoctor cmark-gfm libxml2-utils
+    - name: Check collection entries
+      shell: bash
+      env:
+        CATALOGUE_FILE: ${{ inputs.readme }}
+        CATALOGUE_RESOURCES: ${{ inputs.resources }}
+      run: julia --startup-file=no "$GITHUB_ACTION_PATH/check.jl"
