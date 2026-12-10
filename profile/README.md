@@ -13,6 +13,10 @@ Some resources come from our own workshop; many come from elsewhere. Inclusion d
 
 ## Explore the collections
 
+To check a contract against code, start with [Awesome Program Verification](https://github.com/stuff-of-awe/awesome-program-verification). It has worked-example routes for Rust, Ada/SPARK, C and Java.
+
+To find a BoJ capability, browse the [cartridge directory](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/BOJ-CARTRIDGES.adoc). It indexes every installable manifest in the reviewed snapshot and explains what the Kategoria and proof-mcp examples can do.
+
 | Proof and formal methods | Programming languages | Other useful things |
 | --- | --- | --- |
 | [Agda](https://github.com/stuff-of-awe/awesome-agda) | [F#](https://github.com/stuff-of-awe/awesome-fsharp) | [IPFS](https://github.com/stuff-of-awe/awesome-ipfs) |
@@ -28,11 +32,7 @@ These collections are at different stages of development. A local repository is 
 
 New **starter** collections: [ACL2/ACL2s](https://github.com/stuff-of-awe/awesome-acl2) · [Dafny](https://github.com/stuff-of-awe/awesome-dafny) · [Why3/WhyML](https://github.com/stuff-of-awe/awesome-why3) · [E theorem prover](https://github.com/stuff-of-awe/awesome-eprover) · [Dedukti/Lambdapi](https://github.com/stuff-of-awe/awesome-dedukti) · [proof checkers and verified machines](https://github.com/stuff-of-awe/awesome-proof-checking) · [automated theorem proving](https://github.com/stuff-of-awe/awesome-automated-theorem-proving) · [SAT solving](https://github.com/stuff-of-awe/awesome-sat-solvers) · [model checking](https://github.com/stuff-of-awe/awesome-model-checking) · [protocol verification](https://github.com/stuff-of-awe/awesome-protocol-verification) · [constraint solving](https://github.com/stuff-of-awe/awesome-constraint-solving).
 
-These lists have original source annotations and contribution guidance, but no
-independently executed proof/certificate receipts or committed curator. Each
-family covers several ECHIDNA names without treating every name as a separate
-product. The [coverage ledger](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/CATALOGUE.adoc)
-distinguishes actual starters from remaining gaps.
+The [December collection review](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/estate/curation/README.adoc) traces the 54 November research topics to annotated entries. The [estate audit](https://github.com/stuff-of-awe/.github/blob/main/docs/collections/estate/2026-12-08/README.adoc) provides pinned source paths, a downloadable public inventory and a worked certificate-replay example.
 
 ## A home for provers and solvers
 
