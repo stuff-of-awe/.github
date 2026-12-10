@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Collection validation
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install document readers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y pandoc asciidoctor
+      - name: Check collection guides and their local links
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s LICENSE
+          docs=(README.md)
+          if [[ -f README.adoc ]]; then docs=(README.adoc); fi
+          if [[ -f CONTRIBUTING.md ]]; then docs+=(CONTRIBUTING.md); fi
+          while IFS= read -r -d '' doc; do docs+=("$doc"); done < <(git ls-files -z -- 'docs/*.adoc' 'docs/*.md')
+          for doc in "${docs[@]}"; do
+            test -s "$doc"
+            ast="$RUNNER_TEMP/collection.json"
+            if [[ $doc == *.adoc ]]; then
+              asciidoctor -S secure --failure-level WARN -a idprefix= -a idseparator=- -o - "$doc" > "$RUNNER_TEMP/collection.html"
+              pandoc --from=html --to=json "$RUNNER_TEMP/collection.html" -o "$ast"
+            else
+              pandoc --fail-if-warnings --from=gfm --to=json "$doc" -o "$ast"
+            fi
+            jq -e 'any(.. | objects; .t? == "Header")' "$ast" >/dev/null
+            jq -e 'any(.. | objects | select(.t? == "Link"); .c[-1][0] | test("^https?://[^/[:space:]]+"))' "$ast" >/dev/null
+            jq -r '.. | objects | select(.t? == "Link" or .t? == "Image") | .c[-1][0]' "$ast" > "$RUNNER_TEMP/targets"
+            while IFS= read -r target; do
+              case "$target" in
+                http://*|https://*) [[ $target =~ ^https?://[^/[:space:]]+ ]] ||
+                      { echo "$doc: malformed URL $target" >&2; exit 1; } ;;
+                mailto:*) continue ;;
+                \#*) fragment=${target#\#}
+                    jq -e --arg id "$fragment" 'any(.. | arrays | select(length == 3 and (.[1]|type) == "array" and (.[2]|type) == "array"); .[0] == $id)' "$ast" >/dev/null ||
+                      { echo "$doc: missing anchor $target" >&2; exit 1; } ;;
+                *) path=${target%%#*}
+                   [[ -n "$path" && "$path" != /* && -e "$(dirname "$doc")/$path" ]] ||
+                     { echo "$doc: missing local target $target" >&2; exit 1; } ;;
+              esac
+            done < "$RUNNER_TEMP/targets"
+            echo "Checked $doc"
+          done
