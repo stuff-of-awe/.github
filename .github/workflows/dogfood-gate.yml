@@ -9,6 +9,8 @@
 name: Dogfood Gate
 
 on:
+  merge_group:
+    types: [checks_requested]
   pull_request:
     branches: ['**']
   push:
@@ -27,7 +29,7 @@ jobs:
   # ---------------------------------------------------------------------------
   deed-validate:
     name: Validate DEED manifests
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -62,7 +64,7 @@ jobs:
   # ---------------------------------------------------------------------------
   k9-validate:
     name: Validate K9 contracts
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -411,123 +413,21 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Fetch the canon's released identity
-        id: canon
-        run: |
-          set -euo pipefail
-          LOCK="$RUNNER_TEMP/canon.lock"
-          URL="https://raw.githubusercontent.com/metadatastician/standards/main/canon.lock"
-          if ! curl -fsSL --retry 3 --max-time 30 "$URL" -o "$LOCK"; then
-            echo "::error::could not fetch canon.lock from $URL"
-            exit 1
-          fi
-          rec="$(awk '
-            /^[[:space:]]*#/ { next }
-            /^criteria[[:space:]]*=/ { on=1 }
-            on {
-              line=$0; sub(/#.*/,"",line); rec = rec " " line
-              if (line ~ /}/) { on=0 }
-            }
-            END { print rec }' "$LOCK")"
-          want="$(printf '%s\n' "$rec" \
-            | grep -oE 'sha256[[:space:]]*=[[:space:]]*"[0-9a-f]{64}"' \
-            | grep -oE '[0-9a-f]{64}' | head -1)"
-          if [ -z "$want" ]; then
-            echo "::error::canon.lock carries no criteria sha256"
-            exit 1
-          fi
-          echo "want=$want" >> "$GITHUB_OUTPUT"
-
-      - name: Compare this repo's declared pin
+      - name: Check out the proposed commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.3.12'
+      - name: Exercise release and migration controls
+        run: bun test tests/workflows/released-canon.test.js
+      - name: Verify the published lock and prior spine adoption
         env:
-          WANT: ${{ steps.canon.outputs.want }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-          REPO: ${{ github.repository }}
-          TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          DEED_STEM="${REPO#*/}"
-          DEED_NAME="${DEED_STEM#.}_chora.deed"
-          DEED="$RUNNER_TEMP/repo.deed"
-          API="https://api.github.com/repos/${REPO}/contents/${DEED_NAME}?ref=${HEAD_SHA}"
-          if ! curl -fsSL --retry 3 --max-time 30 \
-              -H "Authorization: Bearer ${TOKEN}" \
-              -H "Accept: application/vnd.github.raw" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "$API" -o "$DEED"; then
-            echo "::error::no $DEED_NAME at ${HEAD_SHA:0:7} — this repo cannot declare a canon pin"
-            exit 1
-          fi
-          echo "deed: $DEED_NAME @ ${HEAD_SHA:0:7}"
-
-          deed_canon() {
-              _clauses="$(awk 'BEGIN { bs = sprintf("%c", 92); dq = sprintf("%c", 34) } { o = ""; q = 0; for (i = 1; i <= length($0); i++) { c = substr($0, i, 1); if (q && c == bs) { o = o c substr($0, i + 1, 1); i++; continue } if (c == dq) q = !q; else if (!q && c == ";") break; o = o c } printf "%s ", o }' "$2" | grep -oE '[(]canon[[:space:]][^()]*[)]')" || true
-              _n="$(echo "$_clauses" | grep -c '(canon' || true)"
-              if [ "$_n" != "1" ]; then
-                  echo "deed_canon: $2 carries ${_n:-0} (canon …) clauses, need exactly 1" >&2
-                  return 0
-              fi
-              echo "$_clauses" | grep -oE ':'"$1"'[[:space:]]+"[^"]*"' | head -1 | sed -E 's/^[^"]*"//; s/"$//' || true
-          }
-          canon_key() {
-            awk -v key="$1" '
-              /^[[:space:]]*#/ { next }
-              /^\[/ { f = ($0 == "[canon]") ? 1 : 0; next }
-              f && $0 ~ "^[[:space:]]*" key "[[:space:]]*=" {
-                sub(/^[^=]*=[[:space:]]*/, ""); gsub(/^["[:space:]]+|["[:space:]]+$/, ""); print; exit
-              }' "$2"
-          }
-          artefact_hash() {
-            awk -v key="$1" '
-              $0 ~ "^" key "[[:space:]]*=" { f = 1 }
-              f { buf = buf " " $0 }
-              f && /sha256[[:space:]]*=/ { print buf; exit }
-            ' "$2" | grep -oE '[0-9a-f]{64}' | head -1
-          }
-
-          want_crit="$WANT"
-          want_gates="$(artefact_hash gates "$RUNNER_TEMP/canon.lock")"
-          want_ver="$(canon_key version "$RUNNER_TEMP/canon.lock")"
-          got_crit="$(deed_canon criteria-sha256 "$DEED")"
-          got_gates="$(deed_canon gates-sha256 "$DEED")"
-          got_ver="$(deed_canon version "$DEED")"
-
-          for pair in "want_crit:$want_crit" "want_gates:$want_gates" \
-                      "got_crit:$got_crit" "got_gates:$got_gates"; do
-            if ! printf '%s' "${pair#*:}" | grep -qxE '[0-9a-f]{64}'; then
-              echo "::error::${pair%%:*} is not a sha256 (got '${pair#*:}') — refusing to compare"
-              exit 1
-            fi
-          done
-          for pair in "want_ver:$want_ver" "got_ver:$got_ver"; do
-            if ! printf '%s' "${pair#*:}" | grep -qxE '[0-9]+\.[0-9]+\.[0-9]+'; then
-              echo "::error::${pair%%:*} is not a semver (got '${pair#*:}') — refusing to compare"
-              exit 1
-            fi
-          done
-
-          ok=1
-          row() {
-            mark=":x:"
-            if [ "$2" = "$3" ]; then mark=":white_check_mark:"; else ok=0; fi
-            printf '| `%s` | `%s` | `%s` | %s |\n' "$1" "${2:0:16}" "${3:0:16}" "$mark"
-          }
-          {
-            echo "## Canon lockstep"
-            echo ""
-            echo "| pin | canon.lock asserts | \`$DEED_NAME\` declares | |"
-            echo "|---|---|---|---|"
-            row version         "$want_ver"   "$got_ver"
-            row criteria-sha256 "$want_crit"  "$got_crit"
-            row gates-sha256    "$want_gates" "$got_gates"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-          if [ "$ok" = "1" ]; then
-            echo ":white_check_mark: This template implements the canon at HEAD."
-            exit 0
-          fi
-          echo "::error::canon lockstep broken — the template does not implement the canon at HEAD"
-          exit 1
+          CANON_LOCK_SHA256: '69f0ef893907612660ac86067ca46764adc82a017cc328bbd5a74756de685066'
+        run: bun scripts/check-released-canon.js
 
   # ---------------------------------------------------------------------------
   # Job 7: Dogfooding summary

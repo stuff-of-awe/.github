@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Prover inventory fixtures
+on:
+  merge_group:
+    types: [checks_requested]
+  pull_request:
+    paths:
+      - scripts/prover-audit/**
+      - .github/workflows/prover-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run offline Git object and census fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/julia.tar.gz"
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 --fail --location --retry 3 --output "$archive" https://julialang-s3.julialang.org/bin/linux/x64/1.11/julia-1.11.7-linux-x86_64.tar.gz
+          echo "aa5924114ecb89fd341e59aa898cd1882b3cb622ca4972582c1518eff5f68c05  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/julia-1.11.7/bin/julia" scripts/prover-audit/test.jl
