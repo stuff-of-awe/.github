@@ -5,6 +5,9 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/build-notification.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/catalogue-content-tests.yml':
+        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+        - 'julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@9b3254085494b55a0f7c4c2b3d2d52cc712ce370'
@@ -202,6 +205,11 @@ dependencies:
         commit: 'sha1-e384daf6167a7a7567642d6a62060106244d2413'
         owner_id: 6759885
         repo_id: 1352485172
+    'julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687':
+        ref: 'v3.0.3'
+        commit: 'sha1-da908477b5db94c10ffce8cfea9f2b3b9d5db687'
+        owner_id: 53965732
+        repo_id: 202020219
     'ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5':
         ref: 'v2.6.0'
         commit: 'sha1-23f22cd43608bae7a1f1fa2603d7314dee9538a5'
