@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 #
-# Behavioural tests for scripts/check-incident-drift.sh against a stub `gh`
-# serving JSON fixtures. The stub 404s anything it has no fixture for, so an
+# Behavioural tests for scripts/check-incident-drift.sh against a fake `gh`
+# serving JSON fixtures. The fake 404s anything it has no fixture for, so an
 # unexpected call fails rather than passing vacuously.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -12,12 +12,12 @@ W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 pass=0; fail=0
 ok()  { echo "PASS: $1"; pass=$((pass+1)); }
 bad() { echo "FAIL: $1"; fail=$((fail+1)); }
-cat >"$W/gh" <<'STUB'
+cat >"$W/gh" <<'FAKEGH'
 #!/usr/bin/env bash
 path=""; for a in "$@"; do case "$a" in api|--paginate|-H|X-GitHub-Api-Version*) ;; *) path="$a";; esac; done
 f="$FIX/$(printf '%s' "$path" | tr '/?&=' '____').json"
 [ -f "$f" ] && cat "$f" || exit 1
-STUB
+FAKEGH
 chmod +x "$W/gh"
 INC="Incident containment: review and checks"
 # mk REPO AUTO_MERGE(true|false|null) BYPASS_JSON  -> a healthy repo unless parameters say otherwise
