@@ -1,0 +1,63 @@
+# This workflow is managed by gh actions-lock.
+# SPDX-License-Identifier: MPL-2.0
+#
+# incident-drift-check — scheduled assertion (stuff-of-awe/.github#17) that, across
+# every repository of the organisation, allow_auto_merge=false and no ruleset
+# carries a bypass actor. REPORT ONLY: it reads settings and never writes one.
+# On drift it fails the run AND opens/updates a single tracking issue.
+#
+# OWNER PREREQUISITE: secret INCIDENT_AUDIT_TOKEN, a token that can READ settings
+# of every repository in the org (fine-grained PAT or GitHub App token: Metadata
+# read + Administration read, all repositories). GITHUB_TOKEN cannot read other
+# repositories' settings. Without it this workflow fails red; it never skips green.
+name: Incident drift check
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: incident-drift-check
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Assert the incident settings hold on every repository
+        env:
+          GH_TOKEN: ${{ secrets.INCIDENT_AUDIT_TOKEN }}
+          ISSUE_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error title=Incident drift check blocked::secret INCIDENT_AUDIT_TOKEN is not set (owner prerequisite; see this workflow's header)."
+            exit 3
+          fi
+          report="$RUNNER_TEMP/drift-report.txt"; : >"$report"
+          REPORT_FILE="$report" bash scripts/check-incident-drift.sh; status=$?
+          cat "$report"; { echo '```'; cat "$report"; echo '```'; } >>"$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ]; then
+            title="Incident drift: auto-merge or ruleset bypass detected"
+            body="$(printf 'Run: %s/%s/actions/runs/%s\n\n```\n%s\n```\n\nReport only: nothing was changed. Close this issue when the settings are restored; the next failing run reopens or comments.' "$GITHUB_SERVER_URL" "$REPO" "$GITHUB_RUN_ID" "$(cat "$report")")"
+            num="$(GH_TOKEN="$ISSUE_TOKEN" gh api "repos/$REPO/issues?state=open&per_page=100" --jq "[.[]|select(.title==\"$title\")][0].number // empty")"
+            if [ -n "$num" ]; then
+              GH_TOKEN="$ISSUE_TOKEN" gh api -X POST "repos/$REPO/issues/$num/comments" -f body="$body" >/dev/null
+            else
+              GH_TOKEN="$ISSUE_TOKEN" gh api -X POST "repos/$REPO/issues" -f title="$title" -f body="$body" >/dev/null
+            fi
+            echo "::error title=Incident drift::see the report above"
+          fi
+          exit "$status"

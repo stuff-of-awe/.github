@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MPL-2.0
+# SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+#
+# Behavioural tests for scripts/check-incident-drift.sh against a stub `gh`
+# serving JSON fixtures. The stub 404s anything it has no fixture for, so an
+# unexpected call fails rather than passing vacuously.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+S="$ROOT/scripts/check-incident-drift.sh"
+W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
+pass=0; fail=0
+ok()  { echo "PASS: $1"; pass=$((pass+1)); }
+bad() { echo "FAIL: $1"; fail=$((fail+1)); }
+cat >"$W/gh" <<'STUB'
+#!/usr/bin/env bash
+path=""; for a in "$@"; do case "$a" in api|--paginate|-H|X-GitHub-Api-Version*) ;; *) path="$a";; esac; done
+f="$FIX/$(printf '%s' "$path" | tr '/?&=' '____').json"
+[ -f "$f" ] && cat "$f" || exit 1
+STUB
+chmod +x "$W/gh"
+INC="Incident containment: review and checks"
+# mk REPO AUTO_MERGE(true|false|null) BYPASS_JSON  -> a healthy repo unless parameters say otherwise
+mk() {
+  local r="$1" am="$2" by="$3" F="$W/fix"; mkdir -p "$F"
+  echo "{\"name\":\"$r\",\"allow_auto_merge\":$am}" >"$F/repos_stuff-of-awe_$r.json"
+  echo '[{"id":1},{"id":2}]' >"$F/repos_stuff-of-awe_${r}_rulesets_includes_parents_true_per_page_100.json"
+  echo "{\"id\":1,\"name\":\"$INC\",\"enforcement\":\"active\",\"bypass_actors\":$by}" >"$F/repos_stuff-of-awe_${r}_rulesets_1_includes_parents_true.json"
+  echo '{"id":2,"name":"Branch-Floor","enforcement":"active","bypass_actors":[]}' >"$F/repos_stuff-of-awe_${r}_rulesets_2_includes_parents_true.json"
+}
+run() { FIX="$W/fix" GH="$W/gh" REPORT_FILE="$W/rep" SCOPE_REPOS="$1" bash "$S" >/dev/null 2>&1; echo $?; }
+reset() { rm -rf "$W/fix" "$W/rep"; }
+
+reset; mk a false '[]'; mk b false '[]'
+[ "$(run 'a b')" = 0 ] && ok "clean repos pass" || bad "clean"
+reset; mk a false '[]'; mk b true '[]'
+[ "$(run 'a b')" = 1 ] && grep -q 'b  DRIFT allow_auto_merge=true' "$W/rep" && ok "auto-merge true is drift" || bad "auto-merge"
+reset; mk a false '[{"actor_id":5,"actor_type":"RepositoryRole","bypass_mode":"always"}]'
+[ "$(run a)" = 1 ] && grep -q 'RepositoryRole:5:always' "$W/rep" && ok "bypass actor is drift" || bad "bypass"
+reset; mk a null '[]'
+[ "$(run a)" = 1 ] && grep -q UNVERIFIABLE "$W/rep" && ok "unreadable allow_auto_merge fails loudly (never green)" || bad "unverifiable am"
+reset; mk a false '[]'; echo "{\"id\":1,\"name\":\"$INC\",\"enforcement\":\"active\"}" >"$W/fix/repos_stuff-of-awe_a_rulesets_1_includes_parents_true.json"
+[ "$(run a)" = 1 ] && grep -q 'returned no bypass_actors' "$W/rep" && ok "missing bypass_actors field fails loudly" || bad "unverifiable bypass"
+reset; mk a false '[]'; sed -i 's/"active"/"disabled"/' "$W/fix/repos_stuff-of-awe_a_rulesets_1_includes_parents_true.json"
+[ "$(run a)" = 1 ] && grep -q 'no active ruleset' "$W/rep" && ok "disabled/missing incident ruleset is drift" || bad "incident missing"
+reset; [ "$(run nosuch)" = 1 ] && ok "unreadable repository fails" || bad "unreadable repo"
+# discovery + count assertion
+reset; mk a false '[]'; mk b false '[]'
+echo '[{"name":"a","archived":false},{"name":"b","archived":false},{"name":"old","archived":true}]' >"$W/fix/orgs_stuff-of-awe_repos_type_all_per_page_100.json"
+r=$(FIX="$W/fix" GH="$W/gh" REPORT_FILE="$W/rep" EXPECTED_COUNT=2 bash "$S" >/dev/null 2>&1; echo $?)
+[ "$r" = 0 ] && ok "discovery skips archived, count matches" || bad "discovery rc=$r"
+r=$(FIX="$W/fix" GH="$W/gh" REPORT_FILE="$W/rep" EXPECTED_COUNT=36 bash "$S" >/dev/null 2>&1; echo $?)
+[ "$r" = 1 ] && grep -q 'expected 36' "$W/rep" && ok "wrong repository count fails" || bad "count rc=$r"
+# the script must never write
+grep -nE 'api[^|]*(-X|--method)[[:space:]]+(POST|PUT|PATCH|DELETE)|-f |-F ' "$S" >/dev/null && bad "script contains a write call" || ok "script contains no write call"
+echo "passed=$pass failed=$fail"; [ "$fail" -eq 0 ]
