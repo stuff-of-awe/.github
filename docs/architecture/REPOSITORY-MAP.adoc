@@ -109,6 +109,10 @@ predecessors did.
 | yes
 | REUSE licence texts, dual-licence model (code MPL-2.0 / docs CC-BY-SA-4.0)
 
+| `PULL_REQUEST_TEMPLATE.md`
+| optional
+| canonical estate PR template (metadatastician/standards#1817); root of an org .github repo is where GitHub inherits it from
+
 | `README.adoc`
 | yes
 | -
