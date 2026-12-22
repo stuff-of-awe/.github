@@ -14,6 +14,8 @@ The link:estate/curation/README.adoc[collection decisions] trace every row to
 its source. The link:estate/2026-12-08/README.adoc[estate audit] records 550
 accessible repositories, 549 pinned heads, one empty repository, and the
 limits of the source evidence. It includes the public manifest and results.
+The link:estate/2026-12-22/README.adoc[22 December refresh] replays those
+results, rescans the public heads and lists what remains unchecked.
 
 == Historical follow-up audit (2026-11-15)
 

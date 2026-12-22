@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Estate prover evidence, refresh of 22 December 2026
+
+This refresh replays the link:../2026-12-08/README.adoc[8 December audit],
+repeats the public scan at current heads, and records what is done and what
+remains for https://github.com/stuff-of-awe/.github/issues/18[issue 18].
+The reading rules of the 8 December audit still apply: every automated hit is
+a lexical candidate and proves nothing about whether a tool runs.
+
+== Replay of the 8 December pins
+
+The published manifest has 494 public repositories. A fresh fetch and scan
+completed for 470 of them: 469 pinned trees and one empty repository. Their
+rows in `summary.tsv`, `hits.tsv` and `exceptions.tsv` are byte-identical to
+the published files. The other 24 repositories are no longer publicly
+readable, so their published rows could not be replayed.
+
+== Census at current heads
+
+The listing was captured at 2026-12-22 with GitHub's REST repository search
+(`user:OWNER fork:true`), because `census.jl` uses GraphQL and that was not
+available to this run. Unique repository IDs matched the reported total for
+each owner. Heads came from `git ls-remote`.
+
+[cols="2,1,1,1",options="header"]
+|===
+|Owner |Listed |Public |Not public
+|hyperpolymath |406 |337 |69
+|metadatastician |57 |48 |9
+|catachresis-colloquium |56 |48 |8
+|stuff-of-awe |44 |43 |1
+|Total |563 |476 |87
+|===
+
+All 476 public repositories have a terminal result in
+link:summary.tsv[the summary]: 475 with candidates and one empty. The scan
+visited 281,938 tree entries and recorded 34,539 candidate groups and 246
+path exceptions (34 large files, 4 LFS pointers, 59 submodules, 149 symlinks).
+The 87 repositories that are not public were listed but not read. Their
+heads and contents are unchecked in this refresh.
+
+Compared by repository ID with the 494 public repositories of 8 December, 470
+remain public, 24 do not, and 6 are new. Of the 470, 98 kept the same head
+(counting the empty repository) and 372 moved. Six were renamed or
+transferred.
+
+Across those 470, the count of distinct repository, tool and signal
+combinations rose from 18,511 to 18,688: 178 appeared and one disappeared.
+Four of the 178 are proof-file extensions, all in one repository:
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/tree/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification[Standard-Operating-Psychopathy]
+now has Agda, Rocq, Lean and Idris sources. The opening lines were read. The
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/blob/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification/mathesis/GlueViews.agda#L3[Agda file]
+calls itself experimental and outside the ordinary proof profile, and the
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/blob/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification/mathesis/SameWorld.v#L2[Rocq]
+and
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/blob/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification/mathesis/SameWorld.lean#L2[Lean]
+files call themselves candidates. None was compiled for this audit.
+
+`prover_kind.rs` is unchanged between the 8 December pin and
+https://github.com/hyperpolymath/echidna/blob/c193f1ba135aace6665a90e11f58f90484473e50/crates/echidna-core/src/prover_kind.rs[ECHIDNA c193f1b]:
+141 declarations, 41 of them HP dispatch types.
+
+== Done and remaining
+
+[cols="1,3,3",options="header"]
+|===
+|Criterion of issue 18 |Done |Remaining or unchecked
+|1. Enumerate and pin
+|All four owners were listed on both dates. 549 of 550 heads were pinned on
+8 December (one repository was empty). In this refresh all 476 public
+repositories were resolved.
+|Heads of the 87 repositories that are not public.
+|2. Search and record evidence
+|All 549 pinned trees were scanned on 8 December. 470 of 494 public results
+have now been replayed, and all 476 current public repositories scanned.
+|The restricted companion was not available to this run and was not replayed.
+Candidate groups carry one uniform low confidence and have not been
+individually reviewed.
+|3. Keep six kinds of claim apart
+|The 8 December table separates them. The pinned Proof-of-Work,
+MetaManifold-Evidence, Creusot action and BoJ workflow and script sources were
+read again and match their descriptions.
+|The hosted BoJ run was not re-read, and its replay was not repeated locally.
+|4. Research the 54 Planned rows
+|54 of 54 have a decision and an entry. All seven collection merge commits are
+reachable from their current main branches. 53 of 54 primary links appear
+verbatim in the current guide. Liquid Haskell is covered there by a different
+project link. The lines cited for the other 46 rows are still present.
+|Twee's Codeberg page refused the request, so that link is unchecked. The
+family guides still have no assigned curators.
+|5. Checker family
+|The https://github.com/stuff-of-awe/awesome-proof-checking/blob/11b8e0358ed5a7dfade586e9c553728f285748c9/README.md[checker guide]
+gives a separate boundary for SMTCoq, MetaRocq, Lean4Lean, nanoda, Candle, the
+CakeML checkers, Carcara, GRAT and VeriPB/CakePB. Their linked pages or
+repositories responded.
+|The upstream theorem statements were not re-read or rechecked.
+|6. Pins, no Python, CI and independent review
+|Evidence is pinned to commits and the audit tools are Julia and shell. The
+11 rollout pull requests are merged.
+|Hosted `Canon lockstep` fails on main at `cf3cbc9`. The tag `canon-v2.1.5` it
+needs does not exist
+(https://github.com/stuff-of-awe/.github/issues/16[issue 16]). This refresh
+needs hosted CI and an independent review.
+|===
+
+== Reproduce
+
+Follow link:../../../../scripts/prover-audit/README.adoc[the prover audit
+commands] with link:manifest.tsv[this manifest] and `prover_kind.rs` from
+ECHIDNA `c193f1ba135aace6665a90e11f58f90484473e50`, using the `public` scope.
+The candidate and exception tables are not stored here. A replay should give
+these SHA-256 values:
+
+----
+6f61fc31e21be279c066872c54a4def9b9b22a40701289b062a34da60cc19a62  hits.tsv
+a4258dfd70af6571cc97625d8efdd1d6cb1010878789dadb24c230414f12fda8  exceptions.tsv
+1a5ea638e43f7b575cdcaebfd2d4188d052d34126f7631157052a05dfd8fd9f5  summary.tsv
+----
