@@ -1,31 +1,27 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
-= Estate prover evidence, 8 December 2026
+= Estate prover evidence, 23 December 2026
 
-The census began at 12:39:14 UTC. The four owner listings yielded 550
-distinct repository IDs. Of these, 549 had default-branch commits and
-one public repository was empty. All 549 pinned trees were scanned.
-Across the four owners the scanner visited 315,683 tree entries. It found
-candidate signals in 545 repositories and recorded four no-match results.
-The full restricted inventory records 443 path exceptions.
+This is a scan of the public repositories of four owners, captured at
+01:14:21 UTC. It covers 476 repositories. Of these, 475 had default-branch
+commits and one was empty. All 475 pinned trees were scanned and all of them
+contained a candidate, often in shared labels, CI templates or documentation.
 
-[cols="2,1,1,1",options="header"]
+[cols="2,1,1",options="header"]
 |===
-|Owner |Accessible |Public |Pinned heads
-|hyperpolymath |399 |357 |398
-|metadatastician |56 |47 |56
-|catachresis-colloquium |53 |48 |53
-|stuff-of-awe |42 |42 |42
+|Owner |Public |Pinned heads
+|hyperpolymath |337 |336
+|metadatastician |48 |48
+|catachresis-colloquium |48 |48
+|stuff-of-awe |43 |43
 |===
 
-The link:manifest.tsv[public manifest] covers 494 repositories. The
-link:summary.tsv[per-repository results] account for all 286,107 public
-tree entries. The 493 nonempty public repositories all contained a
-candidate, often in shared labels, CI templates or documentation.
-link:hits.tsv.gz[Download the 35,067 public candidate groups] and
+The link:manifest.tsv[manifest] pins each repository. The
+link:summary.tsv[per-repository results] account for all 281,938 tree
+entries. link:hits.tsv.gz[Download the 34,539 candidate groups] and
 decompress with `gzip -dc hits.tsv.gz`. Each group records the number of
 matching files and a representative path, line and spelling. Use the
-link:exceptions.tsv[247 public path exceptions] to identify exclusions:
-34 large files, 4 LFS pointers, 59 submodules and 150 symlinks.
+link:exceptions.tsv[246 path exceptions] to identify exclusions:
+34 large files, 4 LFS pointers, 59 submodules and 149 symlinks.
 The scanner also excludes binary and non-UTF-8 content.
 
 == Reading the evidence
@@ -56,15 +52,18 @@ about the source at that commit. Operational claims require run evidence.
 For example, a classifier file containing `Z3` establishes a label rule.
 The program consuming Z3 and its outstanding obligation are separately
 identified above. A no-match result is relative to the vocabulary,
-file encodings and size limit. A fresh fetch and second scan reproduced all
-three per-repository output files byte-for-byte for eight repositories:
-one public example from each owner and all four restricted no-match results.
+file encodings and size limit. A second fetch and scan of all 476
+repositories reproduced the summary, candidate and exception tables
+byte for byte.
+
+The repository list came from GitHub's REST repository search
+(`user:OWNER fork:true`), with unique IDs matching the reported totals, and
+the heads from `git ls-remote`. The vocabulary source is `prover_kind.rs` at
+https://github.com/hyperpolymath/echidna/blob/c193f1ba135aace6665a90e11f58f90484473e50/crates/echidna-core/src/prover_kind.rs[ECHIDNA c193f1b].
 
 Use link:../../../../scripts/prover-audit/README.adoc[the reproduction commands]
-with `manifest.tsv` and the pinned ECHIDNA source. Decode the compressed
-hits before byte comparison. The restricted companion uses the same
-schema and contains the full manifest, findings, summaries and exceptions.
-It stays within the original operator's access boundary.
+with `manifest.tsv`, that source and the `public` scope. Decode the
+compressed hits before byte comparison.
 
 Regenerate the declaration table with
 `julia scripts/prover-audit/variants.jl kind.rs > variants.tsv`.
