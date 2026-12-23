@@ -11,9 +11,9 @@ retain their individual rows. The November backlog is accounted for without a
 new repository per tool.
 
 The link:estate/curation/README.adoc[collection decisions] trace every row to
-its source. The link:estate/2026-12-08/README.adoc[estate audit] records 550
-accessible repositories, 549 pinned heads, one empty repository, and the
-limits of the source evidence. It includes the public manifest and results.
+its source. The link:estate/2026-12-23/README.adoc[estate audit] scans 476
+public repositories, one of them empty, and records the limits of the source
+evidence. It includes the manifest and results.
 
 == Historical follow-up audit (2026-11-15)
 

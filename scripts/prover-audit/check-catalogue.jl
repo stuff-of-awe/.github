@@ -3,7 +3,7 @@
 root = normpath(joinpath(@__DIR__,"..","..","docs","collections"))
 table = read(joinpath(root,"CATALOGUE.adoc"),String)
 data = joinpath(root,"estate")
-variants = [split(l,'\t')[1] for l in readlines(joinpath(data,"2026-12-08","variants.tsv"))[2:end]]
+variants = [split(l,'\t')[1] for l in readlines(joinpath(data,"2026-12-23","variants.tsv"))[2:end]]
 public_rows = [(m[1],m[2],m[3]) for m in eachmatch(r"(?m)^\|(\w+) \|https://github.com/(stuff-of-awe/[\w-]+)\[[^\]]+\] \|(Existing|Starter|Family starter)\r?$",table)]
 internal = [m[1] for m in eachmatch(r"(?m)^\|(\w+) \|[^\n]+ / Internal\r?$",table)]
 listed = vcat(first.(public_rows),internal)
