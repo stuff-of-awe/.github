@@ -5,6 +5,8 @@ This is a scan of the public repositories of four owners, captured at
 01:14:21 UTC. It covers 476 repositories. Of these, 475 had default-branch
 commits and one was empty. All 475 pinned trees were scanned and all of them
 contained a candidate, often in shared labels, CI templates or documentation.
+This snapshot covers only repositories that were public at capture, so its
+totals are not directly comparable with earlier ones.
 
 [cols="2,1,1",options="header"]
 |===
@@ -43,6 +45,17 @@ The scanner also excludes binary and non-UTF-8 content.
 |https://cakeml.org/candle/[Candle's upstream theorem] covers the soundness of its theorem-printing channel under stated machine assumptions. The BoJ replay provides a concrete execution result. A whole-service correctness proof for BoJ remains unestablished here.
 |===
 
+== Proof sources read in this pass
+
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/tree/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification[Standard-Operating-Psychopathy]
+contains Agda, Rocq, Lean and Idris files. Only the opening lines were read. The
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/blob/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification/mathesis/GlueViews.agda#L3[Agda file]
+calls itself experimental and outside the ordinary proof profile. The
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/blob/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification/mathesis/SameWorld.v#L2[Rocq]
+and
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/blob/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification/mathesis/SameWorld.lean#L2[Lean]
+files call themselves candidates. None was compiled for this audit.
+
 == Confidence and reproduction
 
 All machine-generated identifiers and extensions are low-confidence
@@ -69,3 +82,46 @@ Regenerate the declaration table with
 `julia scripts/prover-audit/variants.jl kind.rs > variants.tsv`.
 The parser-spelling column lists literal alternatives in the pinned
 implementation of `FromStr`.
+
+== Done and remaining
+
+This table tracks the acceptance criteria of
+https://github.com/stuff-of-awe/.github/issues/18[issue 18].
+
+[cols="1,3,3",options="header"]
+|===
+|Criterion |Done |Remaining or unchecked
+|1. Enumerate and pin
+|All four owners were listed. All 476 public repositories were resolved: 475
+to a commit and one as empty.
+|Repositories that are not public were not read in this snapshot.
+|2. Search and record evidence
+|All 475 pinned trees were scanned, and a second scan reproduced the results.
+|Candidate groups carry one uniform low confidence and have not been
+individually reviewed. The restricted companion was not available to this run.
+|3. Keep six kinds of claim apart
+|The table above separates them. The pinned Proof-of-Work,
+MetaManifold-Evidence, Creusot action and BoJ workflow and script sources were
+read again and match their descriptions.
+|The hosted BoJ run was not re-read, and its replay was not repeated locally.
+|4. Research the 54 Planned rows
+|54 of 54 have a decision and an entry. All seven collection merge commits are
+reachable from their main branches. 53 of 54 primary links appear verbatim in
+the current guide. Liquid Haskell is covered there by a different project link.
+The lines cited for the other 46 rows are still present.
+|Twee's Codeberg page refused the request, so that link is unchecked. The
+family guides still have no assigned curators.
+|5. Checker family
+|The https://github.com/stuff-of-awe/awesome-proof-checking/blob/11b8e0358ed5a7dfade586e9c553728f285748c9/README.md[checker guide]
+gives a separate boundary for SMTCoq, MetaRocq, Lean4Lean, nanoda, Candle, the
+CakeML checkers, Carcara, GRAT and VeriPB/CakePB. Their linked pages or
+repositories responded.
+|The upstream theorem statements were not re-read or rechecked.
+|6. Pins, no Python, CI and independent review
+|Evidence is pinned to commits and the audit tools are Julia and shell. The
+11 rollout pull requests are merged.
+|Hosted `Canon lockstep` fails on main at `cf3cbc9` because the tag
+`canon-v2.1.5` does not exist
+(https://github.com/stuff-of-awe/.github/issues/16[issue 16]). This snapshot
+needs an independent review.
+|===
