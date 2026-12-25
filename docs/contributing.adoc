@@ -64,10 +64,10 @@ just lint        # static checks
   `<initials>/<topic>` (for humans).
 . Make focused, narrow commits — one logical change per commit.
 . Open a PR against `main`.
-. Open a *draft* PR while the change is under review. Do *not*
-  enable auto-merge merely because a PR exists; the old blanket instruction
-  referring to standards#196 is superseded for this organisation by the
-  evidence-first merge rule and the 2026-11-15 incident containment.
+. Open a *draft* PR while the change is under review. Once it is ready,
+  auto-merge may be enabled: the owner made it the default for every
+  repository on 25 December 2026. It merges only when the branch rules are met,
+  so it does not replace the review and checks below.
 . Obtain a substantive independent review (including configured review apps).
   Address every actionable finding and resolve the review conversations.
 . Verify that *all required checks actually ran and passed on the latest
