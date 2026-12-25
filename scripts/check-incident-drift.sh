@@ -4,9 +4,10 @@
 #
 # check-incident-drift.sh — assert the incident-containment settings still hold
 # on every repository in scope (stuff-of-awe/.github#17):
-#   1. allow_auto_merge == false
-#   2. no ruleset (repository-level or inherited) carries any bypass actor
-#   3. the incident ruleset exists and is active
+#   1. no ruleset (repository-level or inherited) carries any bypass actor
+#   2. the incident ruleset exists and is active
+# allow_auto_merge is read and noted, not asserted. The owner made auto-merge
+# the default on 25 December 2026, so the rulesets are what holds a merge back.
 # REPORT ONLY. It issues GET requests and never writes a setting.
 #
 # Fail-loud contract: a value it cannot read is a failure (UNVERIFIABLE), never a
@@ -31,6 +32,7 @@ command -v jq >/dev/null || { echo "jq required" >&2; exit 2; }
 
 findings=0
 say() { printf '%s\n' "$*" >>"$REPORT_FILE"; }
+note() { say "NOTE     $*"; }
 finding() { findings=$((findings+1)); say "FINDING  $*"; }
 
 api() { "$GH" api -H 'X-GitHub-Api-Version: 2022-11-28' "$@" 2>/dev/null; }
@@ -52,8 +54,8 @@ for r in $repos; do
   rj="$(api "repos/$ORG/$r")" || { finding "$r  UNVERIFIABLE cannot read repository (no access?)"; continue; }
   am="$(jq -r '.allow_auto_merge | if . == null then "unknown" else tostring end' <<<"$rj")"
   case "$am" in
-    false) ;;
-    true)  finding "$r  DRIFT allow_auto_merge=true (must be false)";;
+    true)  ;;
+    false) note "$r  allow_auto_merge=false (the owner's default is on)";;
     *)     finding "$r  UNVERIFIABLE allow_auto_merge not returned (token needs administration:read)";;
   esac
 

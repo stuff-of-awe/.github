@@ -34,7 +34,9 @@ reset() { rm -rf "$W/fix" "$W/rep"; }
 reset; mk a false '[]'; mk b false '[]'
 [ "$(run 'a b')" = 0 ] && ok "clean repos pass" || bad "clean"
 reset; mk a false '[]'; mk b true '[]'
-[ "$(run 'a b')" = 1 ] && grep -q 'b  DRIFT allow_auto_merge=true' "$W/rep" && ok "auto-merge true is drift" || bad "auto-merge"
+[ "$(run 'a b')" = 0 ] && grep -q 'NOTE     a  allow_auto_merge=false' "$W/rep" && ! grep -q 'b  allow_auto_merge' "$W/rep" && ok "auto-merge is noted when off, never drift" || bad "auto-merge"
+reset; mk a true '[{"actor_id":5,"actor_type":"RepositoryRole","bypass_mode":"always"}]'
+[ "$(run a)" = 1 ] && ok "bypass is still drift with auto-merge on" || bad "bypass with auto-merge"
 reset; mk a false '[{"actor_id":5,"actor_type":"RepositoryRole","bypass_mode":"always"}]'
 [ "$(run a)" = 1 ] && grep -q 'RepositoryRole:5:always' "$W/rep" && ok "bypass actor is drift" || bad "bypass"
 reset; mk a null '[]'
