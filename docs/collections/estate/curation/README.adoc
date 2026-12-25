@@ -8,8 +8,8 @@ case-sensitive ECHIDNA variant. link:planned.tsv[The 54 decisions] give
 the proposed repository name, primary resource, destination, date-of-review
 disposition, pinned entry and GitHub search count. Three entries already
 existed on main: GNATprove, Frama-C WP and Liquid Haskell. The other 51
-have annotated entries in five collection drafts. The evidence links
-pin their reviewed content independently of the later merge method.
+have annotated entries in five family guides, merged on 8 December. The
+evidence links pin their reviewed content independently of the merge method.
 
 The link:previously-listed.tsv[other 46 public-facing variant rows] were
 checked against 24 collection READMEs. Older-version guidance for Lean 3,

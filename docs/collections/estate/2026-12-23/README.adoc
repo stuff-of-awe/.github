@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Estate prover evidence, 23 December 2026
+
+This is a scan of the public repositories of four owners, captured at
+01:14:21 UTC. It covers 476 repositories. Of these, 475 had default-branch
+commits and one was empty. All 475 pinned trees were scanned and all of them
+contained a candidate, often in shared labels, CI templates or documentation.
+This snapshot covers only repositories that were public at capture, so its
+totals are not directly comparable with earlier ones.
+
+[cols="2,1,1",options="header"]
+|===
+|Owner |Public |Pinned heads
+|hyperpolymath |337 |336
+|metadatastician |48 |48
+|catachresis-colloquium |48 |48
+|stuff-of-awe |43 |43
+|===
+
+The link:manifest.tsv[manifest] pins each repository. The
+link:summary.tsv[per-repository results] account for all 281,938 tree
+entries. link:hits.tsv.gz[Download the 34,539 candidate groups] and
+decompress with `gzip -dc hits.tsv.gz`. Each group records the number of
+matching files and a representative path, line and spelling. Use the
+link:exceptions.tsv[246 path exceptions] to identify exclusions:
+34 large files, 4 LFS pointers, 59 submodules and 149 symlinks.
+The scanner also excludes binary and non-UTF-8 content.
+
+== Reading the evidence
+
+[cols="1,3",options="header"]
+|===
+|Claim |Reviewed evidence and limit
+|Declared variant
+|The https://github.com/hyperpolymath/echidna/blob/2d29c3627fa2ce2a0b38bf7fe2fed917275c61c8/crates/echidna-core/src/prover_kind.rs[ECHIDNA enum] has 141 declarations. Its HP-family predicate includes 41. The parser accepts `lean4` and `hol_light` as aliases. See link:variants.tsv[the complete inventory].
+|Source adapter or artifact
+|https://github.com/catachresis-colloquium/Proof-of-Work/blob/362a462bbf1e7feb88c9b936b984fa88014daefc/src/verification/z3_integration.rs#L8-L25[Proof-of-Work] constructs example Z3 terms and records a soundness obligation. Its source ignores the level argument. https://github.com/metadatastician/MetaManifold-Evidence/blob/971b89aca8882056f15c90d968f4b57962c8de16/lean/All.lean#L4-L12[MetaManifold-Evidence] imports a Lean proof suite. https://github.com/hyperpolymath/proven-cicd-and-workflows/blob/cf991ee0fa2da7e0efa92246179a58066faddad5/actions/creusot-check/check.sh[Creusot action] implements a tool-availability check and proof mode. These are source observations.
+|Observed external invocation
+|The https://github.com/stuff-of-awe/boj-server-cartridges/actions/runs/46415079452[BoJ hosted job] passed its valid/altered witness step. Its https://github.com/stuff-of-awe/boj-server-cartridges/blob/a47c397bc48f92ece4cb1b6b391f1c9f9596c063/.github/workflows/proof-checker.yml[workflow] pins the CakeML LPR checker at `033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2`.
+|Replayable certificate
+|The https://github.com/stuff-of-awe/boj-server-cartridges/blob/a47c397bc48f92ece4cb1b6b391f1c9f9596c063/cartridges/domains/formal-verification/proof-mcp/tests/public-lpr.sh[script] copies upstream `example.cnf` and `example.lpr`, removes the final inference from a second copy, invokes the checker, and compares verdicts across the routes. The expected outcomes are acceptance and rejection respectively.
+|Mechanised checker correctness
+|The https://cakeml.org/checkers.html[CakeML checker project] describes verification for named implementations and specified certificate semantics. Record the theorem and artifact correspondence before applying such a result to another binary or service.
+|End-to-end verified execution
+|https://cakeml.org/candle/[Candle's upstream theorem] covers the soundness of its theorem-printing channel under stated machine assumptions. The BoJ replay provides a concrete execution result. A whole-service correctness proof for BoJ remains unestablished here.
+|===
+
+== Proof sources read in this pass
+
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/tree/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification[Standard-Operating-Psychopathy]
+contains Agda, Rocq, Lean and Idris files. Only the opening lines were read. The
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/blob/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification/mathesis/GlueViews.agda#L3[Agda file]
+calls itself experimental and outside the ordinary proof profile. The
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/blob/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification/mathesis/SameWorld.v#L2[Rocq]
+and
+https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/blob/88838cb9976e1763d756c6c4da65c28d06e7bd42/verification/mathesis/SameWorld.lean#L2[Lean]
+files call themselves candidates. None was compiled for this audit.
+
+== Confidence and reproduction
+
+All machine-generated identifiers and extensions are low-confidence
+discovery evidence. Common names and overloaded parser aliases can yield
+false positives. A reviewed line can support a high-confidence statement
+about the source at that commit. Operational claims require run evidence.
+For example, a classifier file containing `Z3` establishes a label rule.
+The program consuming Z3 and its outstanding obligation are separately
+identified above. A no-match result is relative to the vocabulary,
+file encodings and size limit. A second fetch and scan of all 476
+repositories reproduced the summary, candidate and exception tables
+byte for byte.
+
+The repository list came from GitHub's REST repository search
+(`user:OWNER fork:true`), with unique IDs matching the reported totals, and
+the heads from `git ls-remote`. The vocabulary source is `prover_kind.rs` at
+https://github.com/hyperpolymath/echidna/blob/c193f1ba135aace6665a90e11f58f90484473e50/crates/echidna-core/src/prover_kind.rs[ECHIDNA c193f1b].
+
+Use link:../../../../scripts/prover-audit/README.adoc[the reproduction commands]
+with `manifest.tsv`, that source and the `public` scope. Decode the
+compressed hits before byte comparison.
+
+Regenerate the declaration table with
+`julia scripts/prover-audit/variants.jl kind.rs > variants.tsv`.
+The parser-spelling column lists literal alternatives in the pinned
+implementation of `FromStr`.
+
+== Done and remaining
+
+This table tracks the acceptance criteria of
+https://github.com/stuff-of-awe/.github/issues/18[issue 18].
+
+[cols="1,3,3",options="header"]
+|===
+|Criterion |Done |Remaining or unchecked
+|1. Enumerate and pin
+|All four owners were listed. All 476 public repositories were resolved: 475
+to a commit and one as empty.
+|Repositories that are not public were not read in this snapshot.
+|2. Search and record evidence
+|All 475 pinned trees were scanned, and a second scan reproduced the results.
+|Candidate groups carry one uniform low confidence and have not been
+individually reviewed. The restricted companion was not available to this run.
+|3. Keep six kinds of claim apart
+|The table above separates them. The pinned Proof-of-Work,
+MetaManifold-Evidence, Creusot action and BoJ workflow and script sources were
+read again and match their descriptions.
+|The hosted BoJ run was not re-read, and its replay was not repeated locally.
+|4. Research the 54 Planned rows
+|54 of 54 have a decision and an entry. All seven collection merge commits are
+reachable from their main branches. 53 of 54 primary links appear verbatim in
+the current guide. Liquid Haskell is covered there by a different project link.
+The lines cited for the other 46 rows are still present.
+|Twee's Codeberg page refused the request, so that link is unchecked. The
+family guides still have no assigned curators.
+|5. Checker family
+|The https://github.com/stuff-of-awe/awesome-proof-checking/blob/11b8e0358ed5a7dfade586e9c553728f285748c9/README.md[checker guide]
+gives a separate boundary for SMTCoq, MetaRocq, Lean4Lean, nanoda, Candle, the
+CakeML checkers, Carcara, GRAT and VeriPB/CakePB. Their linked pages or
+repositories responded.
+|The upstream theorem statements were not re-read or rechecked.
+|6. Pins, no Python, CI and independent review
+|Evidence is pinned to commits and the audit tools are Julia and shell. The
+11 rollout pull requests are merged.
+|Hosted `Canon lockstep` fails on main at `cf3cbc9` because the tag
+`canon-v2.1.5` does not exist
+(https://github.com/stuff-of-awe/.github/issues/16[issue 16]). This snapshot
+needs an independent review.
+|===
