@@ -10,6 +10,24 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
 
 ==== Fixed
 
+* **Badges are an artifact deployed to Pages; the branch route is gone.**
+  Ported from `hyperpolymath/rsr-template-repo` (owner ruling 2026-12-08):
+  the `Branch-Floor` rulesets refuse creating or updating the
+  `governance-badges` branch, so no badge goes to a git ref. The `badges`
+  job of `dogfood-gate.yml` now stages `badges/k9.json`
+  (`scripts/governance-badge.js stage`, `contents: read` only) and uploads it
+  as the `governance-badge-site` artifact; `pages.yml` deploys it with the
+  Pages site after Dogfood Gate completes on `main`, behind a freshness gate
+  that refuses superseded runs. `governance-badge.js` loses `publish`, the
+  GitHub API client and the orphan-branch code (`publish` exits 1 saying it
+  is retired) and keeps `render` and `stage`; badge bytes are I-JSON/JCS
+  (`color,label,message,schemaVersion`). The README badge reads
+  `https://stuff-of-awe.github.io/.github/badges/k9.json`. The stale branch
+  badge was first downgraded to grey `unavailable` (no fresh lane receipt on
+  current `main`); the orphan `governance-badges` branch is deleted only
+  once the Pages badge is live. Pages must be enabled with source
+  "GitHub Actions"; `pages.yml` loses its `push` and `workflow_dispatch`
+  triggers (re-run Dogfood Gate on `main` to redeploy).
 * `repo-init` minting a repository created with GitHub's "Use this
   template" (measured on metadatastician/lintel, 2026-10-14):
 ** provenance recorded the CHILD's own HEAD as the template commit. The
