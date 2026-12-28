@@ -20,6 +20,20 @@ f="$FIX/$(printf '%s' "$path" | tr '/?&=' '____').json"
 FAKEGH
 chmod +x "$W/gh"
 INC="Incident containment: review and checks"
+SOLO="Solo-maintainer assurance pilot"
+solo_json() { # APPROVALS THREAD_RESOLUTION SIGNATURES(0|1) CHECKS_JSON
+  local sig=''; [ "$3" = 1 ] && sig='{"type":"required_signatures"},'
+  printf '{"id":3,"name":"%s","enforcement":"active","bypass_actors":[],"rules":[{"type":"deletion"},{"type":"non_fast_forward"},%s{"type":"pull_request","parameters":{"required_approving_review_count":%s,"required_review_thread_resolution":%s}},{"type":"required_status_checks","parameters":{"required_status_checks":%s}}]}' "$SOLO" "$sig" "$1" "$2" "$4"
+}
+CHECKS3='[{"context":"Canon lockstep"},{"context":"Squabble CI chains & required-context gate"},{"context":"Proven 3-outcome test & bench suite"}]'
+# mk_solo APPROVALS THREAD SIG CHECKS -> .github with incident disabled, solo as given
+mk_solo() {
+  local F="$W/fix"; mkdir -p "$F"
+  echo '{"name":".github","allow_auto_merge":true}' >"$F/repos_stuff-of-awe_.github.json"
+  echo '[{"id":1},{"id":3}]' >"$F/repos_stuff-of-awe_.github_rulesets_includes_parents_true_per_page_100.json"
+  echo "{\"id\":1,\"name\":\"$INC\",\"enforcement\":\"disabled\",\"bypass_actors\":[]}" >"$F/repos_stuff-of-awe_.github_rulesets_1_includes_parents_true.json"
+  solo_json "$1" "$2" "$3" "$4" >"$F/repos_stuff-of-awe_.github_rulesets_3_includes_parents_true.json"
+}
 # mk REPO AUTO_MERGE(true|false|null) BYPASS_JSON  -> a healthy repo unless parameters say otherwise
 mk() {
   local r="$1" am="$2" by="$3" F="$W/fix"; mkdir -p "$F"
@@ -46,6 +60,18 @@ reset; mk a false '[]'; echo "{\"id\":1,\"name\":\"$INC\",\"enforcement\":\"acti
 reset; mk a false '[]'; sed -i 's/"active"/"disabled"/' "$W/fix/repos_stuff-of-awe_a_rulesets_1_includes_parents_true.json"
 [ "$(run a)" = 1 ] && grep -q 'no active ruleset' "$W/rep" && ok "disabled/missing incident ruleset is drift" || bad "incident missing"
 reset; [ "$(run nosuch)" = 1 ] && ok "unreadable repository fails" || bad "unreadable repo"
+reset; mk_solo 0 true 1 "$CHECKS3"
+[ "$(run .github)" = 0 ] && ok "solo successor exact settings pass with incident disabled" || bad "solo exact"
+reset; mk_solo 1 true 1 "$CHECKS3"
+[ "$(run .github)" = 1 ] && grep -q 'does not match the ruled successor settings' "$W/rep" && ok "solo approvals other than 0 is drift" || bad "solo approvals"
+reset; mk_solo 0 false 1 "$CHECKS3"
+[ "$(run .github)" = 1 ] && ok "solo without thread resolution is drift" || bad "solo thread"
+reset; mk_solo 0 true 0 "$CHECKS3"
+[ "$(run .github)" = 1 ] && ok "solo without required signatures is drift" || bad "solo signatures"
+reset; mk_solo 0 true 1 '[{"context":"Canon lockstep"}]'
+[ "$(run .github)" = 1 ] && ok "solo with wrong required checks is drift" || bad "solo checks"
+reset; mk a false '[]'; sed -i 's/"active"/"disabled"/' "$W/fix/repos_stuff-of-awe_a_rulesets_1_includes_parents_true.json"
+[ "$(run a)" = 1 ] && ok "non-solo repo still requires active incident ruleset" || bad "non-solo incident"
 # discovery + count assertion
 reset; mk a false '[]'; mk b false '[]'
 echo '[{"name":"a","archived":false},{"name":"b","archived":false},{"name":"old","archived":true}]' >"$W/fix/orgs_stuff-of-awe_repos_type_all_per_page_100.json"
