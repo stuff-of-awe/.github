@@ -32,6 +32,7 @@
 #      SOLO_RULESET (Solo-maintainer assurance pilot)  SOLO_REPOS (.github)
 # EXIT 0 all clear · 1 drift or unverifiable · 2 usage/IO
 set -uo pipefail
+set -f
 ORG="${ORG:-stuff-of-awe}"
 EXPECTED_COUNT="${EXPECTED_COUNT:-36}"
 GH="${GH:-gh}"
@@ -72,7 +73,10 @@ for r in $repos; do
 
   list="$(api --paginate "repos/$ORG/$r/rulesets?includes_parents=true&per_page=100" | jq -s 'add // []')" \
     || { finding "$r  UNVERIFIABLE cannot list rulesets"; continue; }
-  have_incident=0; have_solo=0
+  have_incident=0; have_solo=0; solo=0
+  for member in $SOLO_REPOS; do
+    [ "$member" = "$r" ] && solo=1
+  done
   for id in $(jq -r '.[].id' <<<"$list"); do
     d="$(api "repos/$ORG/$r/rulesets/$id?includes_parents=true")" || { finding "$r  UNVERIFIABLE cannot read ruleset $id"; continue; }
     name="$(jq -r .name <<<"$d")"; enf="$(jq -r .enforcement <<<"$d")"
@@ -84,7 +88,7 @@ for r in $repos; do
       finding "$r  DRIFT ruleset '$name' ($id, $enf) has $k bypass actor(s): $(jq -c '[.bypass_actors[]|"\(.actor_type):\(.actor_id):\(.bypass_mode)"]' <<<"$d")"
     fi
     [ "$name" = "$INCIDENT_RULESET" ] && [ "$enf" = active ] && have_incident=1
-    if [ "$name" = "$SOLO_RULESET" ] && [ "$enf" = active ]; then
+    if [ "$solo" = 1 ] && [ "$name" = "$SOLO_RULESET" ] && [ "$enf" = active ]; then
       if [ "$(jq -r '
         ([.rules[] | select(.type=="required_signatures")] | length == 1)
         and ([.rules[] | select(.type=="deletion")] | length == 1)
@@ -103,12 +107,11 @@ for r in $repos; do
       fi
     fi
   done
-  case " $SOLO_REPOS " in
-    *" $r "*)
-      [ "$have_solo" = 1 ] || finding "$r  DRIFT no active solo-maintainer successor ruleset named '$SOLO_RULESET' matching the ruled settings" ;;
-    *)
-      [ "$have_incident" = 1 ] || finding "$r  DRIFT no active ruleset named '$INCIDENT_RULESET'" ;;
-  esac
+  if [ "$solo" = 1 ]; then
+    [ "$have_solo" = 1 ] || finding "$r  DRIFT no active solo-maintainer successor ruleset named '$SOLO_RULESET' matching the ruled settings"
+  else
+    [ "$have_incident" = 1 ] || finding "$r  DRIFT no active ruleset named '$INCIDENT_RULESET'"
+  fi
 done
 
 if [ "$findings" -eq 0 ]; then say "OK  no drift in $n repositories"; exit 0; fi

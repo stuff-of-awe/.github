@@ -72,6 +72,20 @@ reset; mk_solo 0 true 1 '[{"context":"Canon lockstep"}]'
 [ "$(run .github)" = 1 ] && ok "solo with wrong required checks is drift" || bad "solo checks"
 reset; mk a false '[]'; sed -i 's/"active"/"disabled"/' "$W/fix/repos_stuff-of-awe_a_rulesets_1_includes_parents_true.json"
 [ "$(run a)" = 1 ] && ok "non-solo repo still requires active incident ruleset" || bad "non-solo incident"
+# The same display name outside the pilot is irrelevant to policy selection.
+reset; mk a false '[]'; mk_solo 0 true 1 "$CHECKS3"
+list_a="$W/fix/repos_stuff-of-awe_a_rulesets_includes_parents_true_per_page_100.json"
+other="$W/fix/repos_stuff-of-awe_a_rulesets_3_includes_parents_true.json"
+echo '[{"id":1},{"id":2},{"id":3}]' >"$list_a"
+solo_json 1 false 0 '[]' >"$other"
+[ "$(run 'a .github')" = 0 ] && ok "unrelated active pilot does not change incident policy" || bad "nonmember false drift"
+[ "$(SOLO_REPOS='aa .github' run a)" = 0 ] && ok "membership compares full names" || bad "partial membership"
+[ "$(SOLO_REPOS='a .github' run a)" = 1 ] && ok "explicit member must satisfy pilot" || bad "pilot opted in"
+sed -i 's/"bypass_actors":\[\]/"bypass_actors":[{"actor_type":"RepositoryRole","actor_id":5,"bypass_mode":"always"}]/' "$other"
+[ "$(run a)" = 1 ] && grep -q 'RepositoryRole:5:always' "$W/rep" && ok "global bypass rule covers unrelated pilot" || bad "bypass outside pilot"
+solo_json 0 true 1 "$CHECKS3" >"$other"
+sed -i 's/"active"/"disabled"/' "$W/fix/repos_stuff-of-awe_a_rulesets_1_includes_parents_true.json"
+[ "$(run a)" = 1 ] && ok "even a valid pilot cannot replace a nonmember incident" || bad "incident supplanted"
 # discovery + count assertion
 reset; mk a false '[]'; mk b false '[]'
 echo '[{"name":"a","archived":false},{"name":"b","archived":false},{"name":"old","archived":true}]' >"$W/fix/orgs_stuff-of-awe_repos_type_all_per_page_100.json"
